@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中風心理適應與職能認同重建知識庫｜吱吱復健</title>
+  <style>
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F3EFE7;
+      --bg-tint: #F7F5F0;
+      --ink-main: #1F2825;
+      --ink-sub: #4E5B56;
+      --ink-muted: #74817C;
+      --line: #E4DDD0;
+      --line-strong: #CEC5B4;
+      --accent: #2B5D5A;
+      --accent-hover: #204744;
+      --accent-soft: #ECF4F3;
+      --accent-line: #B8D2CF;
+      --warm: #A85B32;
+      --warm-soft: #FAF1EC;
+      --warm-line: #E6C7B5;
+      --danger: #9B2C2C;
+      --danger-soft: #FDF2F2;
+      --danger-line: #F0C2C2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(31, 40, 37, 0.04);
+      --shadow-md: 0 12px 32px rgba(31, 40, 37, 0.12);
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg-page); color: var(--ink-main);
+      font-family: var(--font-sans); line-height: 1.72; -webkit-font-smoothing: antialiased;
+    }
+    button, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Unified Sticky Single-Row Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 244, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 11px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand-btn { background: none; border: none; padding: 0; text-align: left; }
+    .brand-title { display: block; font-size: 16.5px; font-weight: 800; color: var(--ink-main); letter-spacing: -0.01em; }
+    .brand-sub { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 1px; }
+    .primary-nav { display: flex; align-items: center; gap: 4px; }
+    .nav-tab {
+      background: transparent; border: 1px solid transparent; border-radius: 999px;
+      padding: 6px 14px; font-size: 14px; font-weight: 500; color: var(--ink-sub);
+      transition: all .15s ease; white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--bg-soft); color: var(--ink-main); }
+    .nav-tab.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .notes-trigger {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-surface); border: 1px solid var(--line-strong);
+      border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 600;
+      color: var(--ink-main); transition: all .15s ease; white-space: nowrap;
+    }
+    .notes-trigger:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .notes-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+    }
+    .notes-trigger.has-items .notes-badge { background: var(--accent); color: #fff; }
+    .mobile-menu-btn {
+      display: none; background: var(--bg-surface); border: 1px solid var(--line-strong);
+      border-radius: 8px; padding: 6px 11px; font-size: 13px; font-weight: 600;
+    }
+    .mobile-nav-drawer {
+      display: none; border-top: 1px solid var(--line); background: var(--bg-surface); padding: 10px 20px 14px;
+    }
+    .mobile-nav-drawer.open { display: block; }
+    .mobile-nav-list { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1120px; margin: 0 auto; }
+    @media (max-width: 960px) {
+      .primary-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; align-items: center; }
+      .brand-sub { display: none; }
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; min-height: 70vh; }
+    .return-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; padding: 9px 14px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--accent-line); font-size: 13px; color: var(--accent-hover);
+    }
+    .hero-card {
+      background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px 30px; box-shadow: var(--shadow-sm);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      padding: 3px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line);
+      margin-bottom: 10px;
+    }
+    .eyebrow.warm { background: var(--warm-soft); color: var(--warm); border-color: var(--warm-line); }
+    .hero-card h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.38; letter-spacing: -0.015em; }
+    .hero-card p { margin: 0; font-size: 15px; color: var(--ink-sub); max-width: 820px; }
+    .soul-banner {
+      margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-sm);
+      background: var(--bg-tint); border-left: 4px solid var(--accent);
+      font-size: 14.5px; font-weight: 600; color: var(--ink-main);
+    }
+
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin: 26px 0 14px; }
+    .sec-head h2 { margin: 0; font-size: 18px; color: var(--ink-main); }
+    .sec-head span { font-size: 13px; color: var(--ink-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .hero-card { padding: 20px; } }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; box-shadow: var(--shadow-sm); transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .card.hl { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .map-card {
+      background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color .15s ease;
+    }
+    .map-card:hover { border-color: var(--accent); }
+    .map-card h3 { margin: 8px 0 6px; font-size: 17px; color: var(--ink-main); }
+    .map-card p { margin: 0; font-size: 14px; color: var(--ink-sub); }
+    .map-actions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn-primary {
+      background: var(--accent); color: #fff; border: 1px solid var(--accent);
+      border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; transition: background .15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-warm {
+      background: var(--warm); color: #fff; border: 1px solid var(--warm);
+      border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 600;
+    }
+    .btn-subtle {
+      background: var(--bg-surface); color: var(--ink-main); border: 1px solid var(--line-strong);
+      border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 500; transition: all .15s ease;
+    }
+    .btn-subtle:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-note {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-tint); border: 1px solid var(--line-strong); border-radius: 999px;
+      padding: 5px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink-sub);
+      transition: all .15s ease; white-space: nowrap;
+    }
+    .btn-note:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-note.saved { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .quote-chip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 760px) { .quote-chip-grid { grid-template-columns: 1fr; } }
+    .quote-btn {
+      text-align: left; padding: 13px 16px; border-radius: 12px;
+      background: var(--bg-surface); border: 1px solid var(--line);
+      font-size: 14.5px; font-weight: 600; color: var(--ink-main);
+      transition: all .15s ease; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .quote-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quote-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .quote-detail {
+      margin-top: 16px; background: var(--bg-surface); border: 1px solid var(--accent-line);
+      border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 20px 22px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--ink-sub); border: 1px solid var(--line);
+    }
+    .pill-click {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line);
+      cursor: pointer; transition: all .15s ease;
+    }
+    .pill-click:hover { background: var(--accent); color: #fff; }
+    .pill-warm { background: var(--warm-soft); color: var(--warm); border-color: var(--warm-line); }
+
+    details.panel {
+      background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; margin-top: 18px;
+    }
+    details.panel > summary {
+      padding: 15px 20px; cursor: pointer; font-weight: 700; font-size: 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-tint); list-style: none;
+    }
+    details.panel > summary::-webkit-details-marker { display: none; }
+    .panel-body { padding: 18px 20px; border-top: 1px solid var(--line); }
+
+    .table-wrap { overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.data-table th {
+      text-align: left; padding: 10px 12px; background: var(--bg-soft);
+      border-bottom: 1px solid var(--line-strong); font-size: 12.5px; color: var(--ink-sub);
+    }
+    table.data-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-sub); }
+    table.data-table td strong { color: var(--ink-main); }
+
+    .red-flag {
+      background: var(--danger-soft); border: 1px solid var(--danger-line);
+      border-left: 4px solid var(--danger); border-radius: var(--radius-sm);
+      padding: 14px 16px; margin-top: 14px; font-size: 13.5px; color: #5C1D1D;
+    }
+    .red-flag strong { color: var(--danger); }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--bg-surface); color: var(--ink-sub); border: 1px solid var(--line-strong);
+      transition: all .15s ease;
+    }
+    .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .method-card {
+      background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 84px;
+    }
+    .method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13.5px; }
+    @media (max-width: 760px) { .method-grid { grid-template-columns: 1fr; } }
+    .m-box { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; color: var(--ink-sub); }
+    .m-box strong { display: block; font-size: 12px; color: var(--accent); margin-bottom: 3px; }
+    .m-box.warm { background: var(--warm-soft); border-color: var(--warm-line); }
+    .m-box.warm strong { color: var(--warm); }
+    .m-quote {
+      background: var(--accent-soft); border: 1px solid var(--accent-line);
+      border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--accent-hover);
+    }
+
+    .ref-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .ref-link:hover { text-decoration: underline; }
+
+    /* Focus Review Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(31,40,37,.35);
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .notes-drawer {
+      position: fixed; top: 0; right: 0; width: min(440px, 94vw); height: 100vh;
+      background: var(--bg-surface); border-left: 1px solid var(--line);
+      box-shadow: var(--shadow-md); z-index: 70; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform .22s ease;
+    }
+    .notes-drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-head h2 { margin: 0; font-size: 17px; }
+    .drawer-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .privacy-note {
+      padding: 9px 12px; border-radius: 8px; background: var(--warm-soft);
+      border: 1px solid var(--warm-line); font-size: 12px; color: var(--warm); line-height: 1.55;
+    }
+    .saved-item { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .saved-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .saved-item-meta { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+    .saved-item-title { font-size: 14px; font-weight: 700; color: var(--ink-main); }
+    .saved-item-summary { font-size: 13px; color: var(--ink-sub); margin-top: 5px; line-height: 1.55; }
+    .icon-x { background: none; border: none; color: var(--ink-muted); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 6px; }
+    .icon-x:hover { background: var(--bg-soft); color: var(--ink-main); }
+    .memo-box label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .memo-box textarea {
+      width: 100%; min-height: 108px; padding: 10px 12px;
+      border: 1px solid var(--line-strong); border-radius: 10px;
+      background: var(--bg-page); font-size: 13.5px; line-height: 1.6; resize: vertical;
+    }
+    .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); background: var(--bg-tint); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .empty-notes { text-align: center; padding: 24px 16px; border: 1px dashed var(--line-strong); border-radius: 10px; color: var(--ink-muted); font-size: 13.5px; line-height: 1.65; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #1F2825; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Standardized quiet 2-tier Footer */
+    .u-footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 36px 20px 32px; margin-top: 48px; }
+    .u-footer-shell { max-width: 1120px; margin: 0 auto; }
+    .u-footer-brand { font-size: 15.5px; font-weight: 800; color: var(--ink-main); }
+    .u-footer-tagline { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-sub); line-height: 1.6; }
+    .u-footer-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .u-footer-card { background: rgba(255,255,255,0.58); border: 1px solid var(--line); border-radius: 10px; padding: 15px 16px; }
+    .u-footer-card h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+    .u-footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+    .u-footer-links a { display: block; padding: 4px 6px; margin: 0 -6px; border-radius: 6px; font-size: 13.5px; color: var(--ink-main); text-decoration: none; transition: background .15s ease, color .15s ease; }
+    .u-footer-links a:hover { background: var(--accent-soft); color: var(--accent); }
+    .u-footer-bottom { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .u-footer-disclaimer { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); max-width: 860px; }
+    @media (max-width: 820px) { .u-footer-cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" data-nav="home">
+        <span class="brand-title">中風心理適應與職能認同重建知識庫</span>
+        <span class="brand-sub">從失落調適到重新找回生活角色、掌控感與人生方向</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="主要閱讀方向">
+        <button type="button" class="nav-tab" data-nav="home">首頁</button>
+        <button type="button" class="nav-tab" data-nav="inner">理解內在</button>
+        <button type="button" class="nav-tab" data-nav="self">探索自我</button>
+        <button type="button" class="nav-tab" data-nav="interventions">學習介入</button>
+        <button type="button" class="nav-tab" data-nav="evidence">專業依據</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="notes-trigger" id="openNotesBtn">
+          <span>重點複習</span>
+          <span class="notes-badge" id="notesBadge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">選單 ☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <div class="mobile-nav-list">
+        <button type="button" class="nav-tab" data-nav="home">首頁</button>
+        <button type="button" class="nav-tab" data-nav="inner">理解內在</button>
+        <button type="button" class="nav-tab" data-nav="self">探索自我</button>
+        <button type="button" class="nav-tab" data-nav="interventions">學習介入</button>
+        <button type="button" class="nav-tab" data-nav="evidence">專業依據</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <footer class="u-footer" aria-label="吱吱復健延伸資源與網站說明">
+    <div class="u-footer-shell">
+      <div>
+        <div class="u-footer-brand">吱吱復健｜楊昀霖 職能治療師</div>
+        <p class="u-footer-tagline">專注於中風與成人神經復健，整理臨床觀察與能帶進生活的復健做法。</p>
+      </div>
+      <div class="u-footer-cards">
+        <div class="u-footer-card">
+          <h4>實用懶人包與課程</h4>
+          <ul class="u-footer-links">
+            <li><a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer">中風復健攻略（懶人包） ↗</a></li>
+            <li><a href="https://reliveot.github.io/parkinsons-rehab-guide/" target="_blank" rel="noopener noreferrer">帕金森氏症生活復健指南 ↗</a></li>
+            <li><a href="https://reliveot.github.io/stroke-hand-course/" target="_blank" rel="noopener noreferrer">手功能五階段線上課程 ↗</a></li>
+            <li><a href="https://reurl.cc/a5vNvY" target="_blank" rel="noopener noreferrer">出版書籍《中風復健這樣做》 ↗</a></li>
+          </ul>
+        </div>
+        <div class="u-footer-card">
+          <h4>3D 列印手部練習工具</h4>
+          <ul class="u-footer-links">
+            <li><a href="https://shopee.tw/peter72401" target="_blank" rel="noopener noreferrer">練習工具與蝦皮賣場 ↗</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLYhYZRJq80tqVBohsxQh9XkC1cUZw-QXT" target="_blank" rel="noopener noreferrer">免費操作示範影片清單 ↗</a></li>
+          </ul>
+        </div>
+        <div class="u-footer-card">
+          <h4>聯絡與交流社群</h4>
+          <ul class="u-footer-links">
+            <li><a href="https://lin.ee/4HnOdD4" target="_blank" rel="noopener noreferrer">LINE 聯絡我（一對一諮詢／北部到府復能） ↗</a></li>
+            <li><a href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer">完整電子名片與所有社群 ↗</a></li>
+            <li><a href="https://relive.tw/" target="_blank" rel="noopener noreferrer">吱吱復健部落格 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="u-footer-bottom">
+        <p class="u-footer-disclaimer">本網站內容為職能治療臨床觀察與心理適應、職能認同重建整理，供專業討論與參考使用，不取代精神科診斷、正式心理治療或個別安全評估；若出現自傷或輕生意念，請立即進行安全風險評估並啟動醫療共照或緊急醫療處置。站內延伸之書籍、課程與練習工具屬衛教與實務資源。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified Lightweight Focus Review Notes Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="notes-drawer" id="notesDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle">重點複習筆記區</h2>
+        <div class="drawer-sub">把待會想再看一次或想帶進會談的想法收在這裡</div>
+      </div>
+      <button type="button" class="icon-x" id="closeNotesBtn" aria-label="關閉筆記區">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="privacy-note">本筆記僅暫存於您的本機瀏覽器，不會上傳伺服器；請勿輸入個案姓名、病歷號等可識別身分之個資。</div>
+      <div id="savedNotesList"></div>
+      <div class="memo-box">
+        <label for="freeMemo">隨手補充（選填，加入新條目不會覆蓋這裡）</label>
+        <textarea id="freeMemo" placeholder="例：下次會談先問他最懷念以前生活哪個部分、準備生活照片卡讓本人親自挑選..."></textarea>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <button type="button" class="btn-subtle" id="clearNotesBtn">清空全部</button>
+      <button type="button" class="btn-primary" id="copyNotesBtn">複製重點文字</button>
+    </div>
+  </aside>
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DATA = {"concepts": {"biographical_disruption": {"id": "biographical_disruption", "name": "生命傳記斷裂", "en": "Biographical Disruption", "question": "原本的人生突然中斷了", "summary": "中風不只是神經損傷，更是把人原本理所當然的人生故事硬生生切斷——「以前那個我」突然不見了，未來想像也跟著碎裂。", "otAngle": "協助個案把中風從「人生句點」重新放回整段生命的連續脈絡中，透過仍可延續的職能經驗修補自我連續性。", "methods": ["m_narrative", "m_dual_track"]}, "loss_grief": {"id": "loss_grief", "name": "失落與哀傷", "en": "Loss & Chronic Sorrow", "question": "我失去了哪些重要的事情？", "summary": "對失去的能力、自由、體面與原本生活感到悲傷是完全正常的反應；這份失落常在節日、親友聚會或看到舊照片時反覆浮現。", "otAngle": "容許悲傷存在而不急著「正向安慰」，在哀悼失去的同時，留出試探新生活體驗的空間。", "methods": ["m_dual_track", "m_values_compass"]}, "body_image": {"id": "body_image", "name": "身體意象", "en": "Body Image & Lived Body", "question": "我如何看待現在的身體？", "summary": "患側手捲曲、步態不對稱、臉部歪斜或流口水，常讓個案覺得「這個身體很陌生、背叛了我、很丟臉」，進而迴避照鏡子與外出。", "otAngle": "正視主觀身體經驗（Lived Body），透過安全且可掌控的日常操作，慢慢重建對身體的信任感與熟悉度。", "methods": ["m_graded_social", "m_peer"]}, "stigma_shame": {"id": "stigma_shame", "name": "羞恥與污名", "en": "Shame & Stigma", "question": "我害怕別人怎麼看我？", "summary": "擔心在外吃飯掉菜、講話慢被催促、走路被投以同情眼光，導致個案主動切斷社交與社區參與，把生活縮回客廳。", "otAngle": "透過本人選擇的漸進式社會參與、溝通預演與環境支持，降低社交羞恥門檻，而非強迫硬撐。", "methods": ["m_graded_social", "m_peer", "m_family_dignity"]}, "self_efficacy": {"id": "self_efficacy", "name": "自我效能", "en": "Self-Efficacy", "question": "我相信自己還能做到嗎？", "summary": "針對「特定情境與任務」的信心（例如：我相信自己能去便利商店結帳）。一次跌倒或打翻，就可能讓效能感瞬間歸零。", "otAngle": "透過高成功機會且有適度挑戰的真實職能經驗與具體歸因回饋，用親身證據重建「我做得到」的信任。", "methods": ["m_mastery", "m_attribution", "m_peer", "m_mi_ruler"]}, "self_worth": {"id": "self_worth", "name": "自我價值", "en": "Self-Worth", "question": "即使需要他人協助，我仍然有價值嗎？", "summary": "與自我效能不同——自我價值關乎「我這個人值不值得被尊重」。提升穿衣成功率能增加自我效能，卻未必自動修復「我覺得自己是拖油瓶」的價值感。", "otAngle": "在互動中守住成人對成人的尊重與尊嚴；強調即使沒有生產力、無法替家人分擔，人本身依然具有價值。", "methods": ["m_reciprocity", "m_family_dignity", "m_supported_decision"]}, "autonomy": {"id": "autonomy", "name": "自主性與掌控感", "en": "Autonomy & Sense of Control", "question": "我還能決定自己的生活嗎？", "summary": "中風後從幾點吃藥、穿什麼衣到要不要出門常全由醫療人員與家屬決定，長期缺乏發話權會讓人逐漸放棄表達、走向習得無助。", "otAngle": "在任何失能程度下都刻意歸還有真實影響力的選擇權，並對失語或重度失能者提供支持性決策。", "methods": ["m_autonomy_choice", "m_supported_decision", "m_self_directed"]}, "motivation_volition": {"id": "motivation_volition", "name": "動機與意志", "en": "Motivation & Volition", "question": "我為什麼想做，或者不想做？", "summary": "「沒動機」很少是因為懶惰；背後常藏著對活動失去認同、害怕失敗、價值落差、淡漠、疲勞或憂鬱等多重交織因素。", "otAngle": "先探索背後的矛盾、價值觀與個人因果感，再把職能調整成個案本人真正認可的方向。", "methods": ["m_mi_ambivalence", "m_mi_ruler", "m_ba_meaning"]}, "hope_future": {"id": "hope_future", "name": "希望與未來想像", "en": "Hope & Future Orientation", "question": "我還能期待什麼？", "summary": "希望不等於「保證恢復到 100%」，而是能對未來長出具體且自己認可的期待——接受現況與保有希望可以同時存在。", "otAngle": "幫助個案跳脫「全好 vs. 全沒救」的二元極端，一邊期待身體進步，一邊建立現在就能享受的生活。", "methods": ["m_dual_track", "m_values_compass", "m_self_directed"]}, "role_identity": {"id": "role_identity", "name": "角色與職能認同", "en": "Role & Occupational Identity", "question": "我現在是誰？", "summary": "人透過扮演父母、伴侶、工作者、朋友等角色來認識自己。中風後若被迫全面退出原有角色，極容易只剩下單一的「病人認同」。", "otAngle": "協助盤點重要角色背後的核心精神，由本人決定保留、轉化、開發新角色，或坦然放下不再想背負的角色。", "methods": ["m_role_core", "m_reciprocity", "m_oa_experiment"]}, "belonging": {"id": "belonging", "name": "歸屬與社會連結", "en": "Belonging & Social Connection", "question": "我在家庭和社會中還有位置嗎？", "summary": "當原本的朋友圈漸漸疏遠、在家庭裡只剩「被照顧」的單向關係，人會陷入深層的孤立與邊緣化。", "otAngle": "重建雙向、有意義的人際連結（家庭互惠、同儕支持、興趣社群或遠距互動），讓個案再次感到自己屬於這個世界。", "methods": ["m_community_bridge", "m_diverse_social", "m_graded_social"]}, "psych_flexibility": {"id": "psych_flexibility", "name": "心理彈性與調適", "en": "Psychological Flexibility & Adaptation", "question": "面對無法控制的變化，我還能如何生活？", "summary": "不必等到恐懼、悲傷或身體不適完全消失才開始生活，而是在帶著這些真實感受的同時，仍能朝著自己重視的方向跨出一步。", "otAngle": "把復健從「一定要考滿分」轉化為「一起做生活實驗」，培養面對挫折與變化時的彈性調適力。", "methods": ["m_act_step", "m_oa_experiment", "m_dual_track"]}}, "quotes": [{"id": "q1", "text": "「我以前什麼都會，現在什麼都不會。」", "concepts": ["biographical_disruption", "loss_grief", "self_efficacy"], "understand": "可能反映的不只是單一動作能力下降，而是原本用來定義自己的能力感與人生連續性突然中斷；拿「以前的 100 分」對照「現在的受限」，容易引發全盤自我否定。", "avoid": "別急著說「你至少還會走路／你已經比很多人好了」——這會讓個案覺得你沒聽懂他真正的痛。", "ask": "「在以前那些你很拿手的事情裡面，哪一件讓你現在覺得最可惜、最懷念？」", "methods": ["m_dual_track", "m_narrative", "m_mastery"]}, {"id": "q2", "text": "「我現在只會拖累別人。」", "concepts": ["self_worth", "role_identity", "belonging"], "understand": "可能反映自我價值感低落、對單向受助的愧疚，或擔心造成家人長期負荷；需同步留意是否伴隨持續無望感或憂鬱情緒。", "avoid": "避免空泛反駁「家人不會介意啦」，也不要急著逼他「趕快練好才不會拖累人」（那反而強化了沒能力就沒價值的信念）。", "ask": "「聽到你覺得自己在拖累大家，心裡一定很不好受。以前在家裡，家人最依賴你的通常是什么？」", "methods": ["m_reciprocity", "m_role_core", "m_family_dignity"], "safetyNote": "安全評估提醒：若個案反覆表達「自己是負擔」「活著只會拖累人」並伴隨無望感，應主動關心是否有自傷或輕生意念，必要時立即啟動安全風險評估與醫療共照（不必等待兩週）。"}, {"id": "q3", "text": "「我不想讓別人看到我這個樣子。」", "concepts": ["body_image", "stigma_shame", "belonging"], "understand": "可能與身體意象改變、擔心他人注視或誤解、或過去外出曾有尷尬經驗有關，也可能夾雜疲勞與環境不便。", "avoid": "不要輕描淡寫說「大家不會在意啦、你不要想太多」，那會否定他真實的社交壓力。", "ask": "「如果是出門遇到熟人或陌生人，你最不舒服、最不想被看到的瞬間通常是哪一種？」", "methods": ["m_graded_social", "m_peer", "m_diverse_social"]}, {"id": "q4", "text": "「反正都是家人決定，我說了也沒用。」", "concepts": ["autonomy", "motivation_volition", "self_worth"], "understand": "可能反映長期缺乏發話權、過去表達意見未被重視、溝通困難、家庭互動習慣，或當下因疲勞與壓力而暫時不想承擔決策責任。", "avoid": "不要在沒有徵求同意下又直接幫他排好新的訓練計畫，這只會再一次驗證「我沒有決定權」。", "ask": "「如果今天有一件小事可以完全照你的意思決定，不要管別人怎麼想，你最想自己作主的是哪件事？」", "methods": ["m_autonomy_choice", "m_supported_decision", "m_family_dignity"]}, {"id": "q5", "text": "「練這麼久還是沒好，到底有什麼用？」", "concepts": ["hope_future", "motivation_volition", "psych_flexibility"], "understand": "可能反映進入復健平台期後的疲乏、對進步速度的失落，或目前的練習內容已與本人真正在乎的生活目標脫節。", "avoid": "不要只說「你不能放棄、要繼續加油」，先檢視目前的練習是不是已經跟他想過的生活脫節。", "ask": "「練了這段時間真的很累。如果先不管這隻手還會不會全好，現在的復健內容，還符合你真正想過的生活嗎？」", "methods": ["m_values_compass", "m_mi_ambivalence", "m_self_directed"]}, {"id": "q6", "text": "「我也不知道自己現在還能做什麼。」", "concepts": ["role_identity", "hope_future", "self_efficacy"], "understand": "可能反映原本熟悉的人生腳本被打破後，暫時缺乏「現在這個身體還能怎麼生活」的具體畫面，也可能同時受疲勞或執行功能影響。", "avoid": "不要直接丟給他一張清單叫他選目標，剛經歷斷裂的人往往需要具體經驗與共同實驗來重新摸索。", "ask": "「我們先不用想一輩子的大目標；這週如果只要找一件『做起來不會太討厭、甚至有一點點意思』的小事來試試看，你會想到什麼？」", "methods": ["m_oa_experiment", "m_ba_meaning", "m_role_core"]}, {"id": "q7", "text": "「我什麼事情都不想做。」", "concepts": ["motivation_volition", "loss_grief", "psych_flexibility"], "understand": "這是臨床最需要「先形成多重假設、別急著下結論」的訊號——可能交織哀傷、中風後憂鬱、神經性淡漠、執行功能啟動困難、疲勞、疼痛或活動失去意義。", "avoid": "千萬不要直接貼上「沒有動機／不配合」標籤，也不要只靠加重口頭激勵。", "ask": "「最近這段時間，是覺得做什麼都很累沒力氣、腦袋不知道從哪開始，還是心裡覺得沒什麼事情值得期待？」", "methods": ["m_ba_meaning", "m_mi_ruler", "m_act_step"], "safetyNote": "安全評估提醒：若「什麼都不想做」伴隨持續低落、失眠早醒、強烈自責或輕生意念，應立即進行安全風險評估與醫療共照（不必等待兩週）。"}, {"id": "q8", "text": "「我只想恢復成以前的樣子，不然都不要。」", "concepts": ["biographical_disruption", "hope_future", "psych_flexibility"], "understand": "可能反映個案將「完全恢復」視為唯一能接受的未來，擔心一旦採用輔具或替代做法就代表放棄進步；需要溫和建立「接受與希望可以並存」的空間。", "avoid": "不要直接打破他的希望說「你要接受現實、不可能全好了」，那會立刻摧毀治療關係。", "ask": "「我完全懂你多想回到以前。如果我們一邊繼續朝進步努力，一邊先讓現在的生活過得舒服一點、不要一直空等，你覺得哪一部分最願意先試試？」", "methods": ["m_dual_track", "m_act_step", "m_values_compass"]}], "differentiation": [{"factor": "失落與哀傷", "clues": "特定事件、節日或回憶引發悲傷；在安全陪伴下仍可能短暫享受部分活動或互動。", "direction": "傾聽與情緒確認、容許失落存在，不強迫正向，溫和支持有意義的小參與。"}, {"factor": "中風後憂鬱（PSD）", "clues": "持續情緒低落、明顯失去樂趣、自責無望、睡眠或食慾大幅改變，甚至出現輕生意念。", "direction": "立即進行情緒與安全風險評估、啟動醫療共照與轉介（出現自傷／輕生意念不得等待）。"}, {"factor": "神經性淡漠（Apathy）", "clues": "自發行動與情感反應明顯減少，但本人未必感到悲傷或自責；外部給結構能跟著做，撤掉就停住。", "direction": "減少長篇說理，提供清楚外在結構與啟動線索，並與神經／醫療團隊跨專業評估。"}, {"factor": "執行功能障礙", "clues": "口頭知道想做什麼，但面對步驟多或開放式任務時卡在第一步、難以規劃與啟動。", "direction": "降低啟動門檻、拆解步驟與提供視覺結構，銜接認知策略（可參照 03 認知系統）。"}, {"factor": "中風後疲勞（PSF）", "clues": "心裡其實想做，但體力或腦力耗電極快，稍作活動就覺得精疲力竭而被迫放棄。", "direction": "正視疲勞非偷懶，評估日內電量高峰、調整活動節奏與未累先休。"}, {"factor": "焦慮與失敗恐懼", "clues": "有參與意願，但極度害怕跌倒、打翻、講錯話或在外人面前出糗，因而以拒絕保護自己。", "direction": "提供清楚安全支持、選擇可接受的適度挑戰與漸進式情境，降低失敗代價。"}, {"factor": "溝通與失語障礙", "clues": "內心有豐富想法與情緒，但因口語表達或理解受限，長期無法說清楚而選擇沉默退縮。", "direction": "導入支持性溝通（圖片、關鍵字、選項確認、充分等待時間）並與語言治療師合作。"}, {"factor": "自主性長期受限", "clues": "生活大小事皆由家屬或機構決定，表達意見常被否決，逐漸不再提出需求。", "direction": "刻意歸還日常真實選擇權、導入支持性決策，並與家屬對齊尊重界線。"}, {"factor": "活動失去個人意義", "clues": "對治療室制式練習無感，不認同目前被安排的復健或生活活動與自己有何關係。", "direction": "重新探索本人重視的價值、興趣與角色，把練習轉譯回他真正想過的生活。"}, {"factor": "環境與社會障礙", "clues": "其實想出門或參與，但受限於無障礙動線、交通、經濟、輔具或缺少他人協助。", "direction": "盤點實際環境與社區資源障礙，先改善可行條件再談參與（銜接 04、05 系統）。"}], "roles": [{"role": "父母／長輩", "keep": "維持陪伴孩子或孫輩的互動時光（說故事、聽他們分享生活）", "transform": "從親手接送與包辦瑣事，轉為參與教育討論、傳承經驗或情感支柱", "develop": "成為家庭裡專門記錄家族故事或給予晚輩人生建議的長輩", "release": "坦然放下過去「什麼事都要我扛起來才叫好父母」的過度責任", "methods": ["m_role_core", "m_reciprocity"]}, {"role": "伴侶", "keep": "維持共同用餐、看劇、散步與彼此傾訴的日常陪伴", "transform": "發展中風後新的相處與親密方式，正視情感需求、身體界線與性健康溝通", "develop": "一起培養雙方現在都做得到的新共同興趣（聽音樂、短程小旅行）", "release": "重新調整過去不對等的照顧與家務期待，不再勉強維持單方面付出的舊模式", "methods": ["m_family_dignity", "m_diverse_social"]}, {"role": "工作者／貢獻者", "keep": "經職務評估與漸進調整後返回原職位", "transform": "調整工時、改為遠距／顧問／教學或輔具支援型工作內容", "develop": "運用既有專業或生命經驗發展新專長、創作或志願分享", "release": "允許自己從高壓職場正式畢業，不再把薪資或職稱當成唯一自我價值", "methods": ["m_values_compass", "m_oa_experiment", "m_self_directed"]}, {"role": "家庭成員", "keep": "繼續參與力所能及的家務步驟（挑菜、摺衣、整理物品）", "transform": "從體力執行轉為安排採買清單、規劃家庭活動或管理部分帳務", "develop": "成為家庭裡提供情緒傾聽與凝聚氣氛的重要成員", "release": "放下「一定要做到跟以前一樣完美」的家務標準，允許家人分擔", "methods": ["m_role_core", "m_reciprocity", "m_autonomy_choice"]}, {"role": "興趣與休閒玩家", "keep": "透過輔具或環境調整恢復原本熱愛的嗜好（園藝、泡茶、繪畫、棋藝）", "transform": "縮短單次時間、改坐姿或換成輕量工具，保留核心樂趣", "develop": "嘗試中風後能帶來新鮮感與心流的新興趣（攝影、聽書、桌遊）", "release": "暫時或永久放下已不再帶來快樂、只剩挫折感的舊嗜好", "methods": ["m_ba_meaning", "m_oa_experiment"]}, {"role": "社區與信仰成員", "keep": "在家人或無障礙交通協助下持續參與原有社團、宮廟或教會聚會", "transform": "改為線上參與、離峰時段短暫出席，或負責靜態接待與關懷角色", "develop": "加入中風病友支持團體、成為過來人經驗分享者或社區據點志工", "release": "退出充滿比較壓力、讓自己感到消耗的人際社交圈", "methods": ["m_community_bridge", "m_graded_social", "m_diverse_social"]}], "methodGroups": [{"id": "g_loss", "title": "A. 失落調適與價值探索", "desc": "容許悲傷與新生活並存，把「想回到從前」的渴望轉譯成現在也能實踐的核心價值。"}, {"id": "g_moti", "title": "B. 動機、自主性與掌控感", "desc": "透過合作、接納與真實選擇權，把生活主導權還給本人（專注於尊嚴與身分轉變，不重複第五套的習慣排程）。"}, {"id": "g_eff", "title": "C. 自我效能與職能投入", "desc": "用真實、有回饋感的生活職能經驗重建對自己的信任，而非空洞口頭加油。"}, {"id": "g_role", "title": "D. 角色與職能認同重建", "desc": "拆解生活角色的核心精神，在本人意願下以共同實驗找回「我是誰」。"}, {"id": "g_soc", "title": "E. 社會連結與歸屬感", "desc": "降低羞恥與孤立感，協助個案重新在家庭與社會中擁有自在的位置。"}], "methods": [{"id": "m_dual_track", "group": "g_loss", "title": "失落與生活重建的雙軌觀點", "scenario": "個案一邊說「好想回到以前的樣子」，只要治療師提輔具或替代方法就覺得被宣判沒救，情緒陷入僵局。", "understand": "哀悼失去的舊自己與嘗試過現在的生活並非二選一；強迫「快點接受」只會引發防衛，反而是允許在「失落軌」與「重建軌」之間自然擺盪，人才能慢慢往前走。", "question": "「我們可以一邊留空間給這份不甘心，同時也看看這週有沒有一件能讓現在生活好過一點的小事，你覺得呢？」", "otIdea": "在會談與活動安排中刻意保留兩條線：允許個案在情緒湧上時談失落（不打斷），同時安排一件能讓當下生活更舒適的小嘗試，明確說「現在先用這個方法，不代表放棄進步」。", "aphasia": "使用「懷念以前／現在想試」兩張圖卡並排，讓個案用指認或點頭表達今天心裡偏哪一邊，不強迫用長句解釋情緒。", "outcome": "是否能在保有原本進步期待的同時，願意嘗試至少一項讓當下生活更舒適的參與做法。", "limits": "雙軌哀傷模式原為喪親研究發展之理論，此處係借用其失落與重建並存之觀點作為臨床理解，並非已驗證之中風專屬心理療法。", "theories": ["Dual Process Model", "ACT"]}, {"id": "m_values_compass", "group": "g_loss", "title": "價值羅盤：區分具體目標與背後價值", "scenario": "個案執著於「我要像以前一樣自己開車去登山」，覺得做不到就什麼都不想練。", "understand": "「自己開車登山」是具體形式（目標），背後真正的價值可能是「親近自然」「享受自由」或「跟老朋友在一起」。形式受限時，價值本身依然可以透過其他職能被活出來。", "question": "「以前開車去爬山時，最讓你覺得『活著真好』的那個感覺是什麼？」", "otIdea": "帶著個案從原本熱愛的活動往回挖出 2–3 個核心價值詞（如：自由、照顧家人、獨立、與老友相聚），再一起腦力激盪「現在的身體條件下，哪一件具體小活動也能體現這個價值」（例如搭無障礙接駁到平緩步道野餐）。", "aphasia": "準備 8–10 張生活價值照片卡（家人團聚、大自然、手作、朋友聊天、安靜閱讀等），每次三選一請本人挑出最有感覺的 2 張，家屬僅補背景不代選。", "outcome": "個案能跳脫單一受限目標，說出或指出自己真正在乎的生活價值，並願意嘗試替代職能。", "limits": "需先傾聽對原本目標的失落，切忌太快跳到替代方案讓個案覺得你在敷衍他原本的願望。", "theories": ["ACT", "MOHO"]}, {"id": "m_act_step", "group": "g_loss", "title": "價值導向的小步行動（帶著不適往前走）", "scenario": "個案說「等我不會緊張、手不抖、心情好一點的時候，我再出去找朋友」。", "understand": "若把「完全沒有焦慮、悲傷或尷尬」當成行動前提，生活往往會無限期停擺。心理彈性指的是承認不舒服就在旁邊，但仍選擇為自己重視的事跨出可承受的一小步。", "question": "「如果那種緊張或彆扭暫時還不會完全消失，為了這件你在乎的事，你願意先承受一點點不舒服、試一個 10 分鐘的小版本嗎？」", "otIdea": "與個案共同挑選一個「對他有意義、不適感在可承受範圍內」的微型職能挑戰（例如先在離峰時段跟一位最熟的老友在樓下坐 15 分鐘），事後回顧「帶著緊張完成時，心裡多了什麼感受」。", "aphasia": "用簡單 3 格表情尺（輕鬆／有點緊張但可以／太勉強）讓個案親自指認這一步是否在可承受範圍內。", "outcome": "個案不再完全被焦慮或失落綁住，願意在可控範圍內展開對自己有意義的行動。", "limits": "此為借用 ACT 心理彈性原則的職能導向應用，不等同完整 ACT 心理治療；若焦慮達恐慌或嚴重迴避程度，應轉介心理專業共照。", "theories": ["ACT"]}, {"id": "m_narrative", "group": "g_loss", "title": "職能敘事與生命時間軸重建", "scenario": "個案覺得「中風那天我的人生就結束了」，把過去與現在完全切割成兩個世界。", "understand": "生命傳記斷裂會讓人只看到中風後的缺損，忘記自己一輩子累積的韌性、幽默感、專業眼光與面對困境的經驗其實都還在。", "question": "「在過去幾十年裡，你遇過最難熬的關卡是什麼？當時你是靠什麼特質撐過來的？」", "otIdea": "透過口頭訪談或翻閱舊照片，一起整理「過去的我看重什麼 → 中風後改變了什麼 → 哪些特質與喜愛的事其實還在 → 未來 3 個月想留住哪一頁」，並挑一件能延續過去特質的具體活動帶進日常。", "aphasia": "邀請家屬先帶來 5–6 張個案人生不同時期的生活照，由治療師逐張展示，請本人用點頭、微笑或指認挑出「最像我、最喜歡」的時刻，再轉化為當下可參與的活動。", "outcome": "個案開始能用連續的故事看待自己，不再只用「中風病人」單一標籤定義整個人生。", "limits": "若回顧過去引發強烈創傷反應或重度憂鬱潰堤，應立刻放慢節奏並評估心理醫療支持。", "theories": ["Biographical Disruption", "MOHO", "OPHI-II"]}, {"id": "m_autonomy_choice", "group": "g_moti", "title": "自主選擇權設計（有真實影響力的選擇）", "scenario": "個案在治療室與家裡都呈現消極配合，問什麼都說「隨便、你們決定就好」。", "understand": "長期失去對自己身體與日常的決定權會嚴重傷害自主感與尊嚴。重點不是給「假選擇」（你要現在練還是五分鐘後練），而是給本人真正能作主且結果會被尊重的選擇。", "question": "「今天這段時間我們有兩個方向可以選，或者你今天只想先聊一件事也可以——你希望怎麼安排？」", "otIdea": "從每天最貼身的生活決定開始歸還主導權（穿哪件衣服、先做哪個活動、要不要拒絕某項訪客或練習），並明確兌現他的決定——即使他的選擇與治療師原本想練的方向不同。", "aphasia": "提供 2–3 個具體實物或圖片選項（例如兩件衣服、兩張活動照片），給予充分等待時間，並用重複確認確保是本人真正的選擇。", "outcome": "是否開始主動提出「我想做／我不想做」的偏好，而非每次皆回答「隨便」。", "limits": "在涉及明確人身安全風險（如嚴重吞嚥嗆咳或高跌倒風險）時，須誠實說明安全邊界，在安全框架內最大化自主權。", "theories": ["SDT", "IRM"]}, {"id": "m_mi_ambivalence", "group": "g_moti", "title": "動機式晤談：探索身分轉變的深層矛盾", "scenario": "個案嘴上說想獨立，卻一直拒絕使用單手輔具或接受社區資源，在「想獨立」與「不想看起來像殘障」間劇烈拉扯。", "understand": "這不是第五套談的「要不要建立散步習慣」，而是面對身分轉變的深層矛盾。MI 的核心不是話術，而是合作、接納、慈悲與喚起——允許個案最後做出跟治療師期待不同的決定。", "question": "「一方面你很希望自己能處理生活，另一方面用這個工具又讓你覺得很不自在——這兩邊在你心裡現在是怎麼拉扯的？」", "otIdea": "運用 OARS（開放提問、肯定、反映傾聽、摘要）把個案心裡的兩股聲音都說出來，不急著說服他「輔具很好用」，而是等他自己說出哪一件事的意義大過於那份彆扭，再從那件事切入試用。", "aphasia": "用「好處（想獨立）／顧慮（怕被看）」兩欄簡單圖示，請個案點頭確認治療師的反映是否說中他的心情，避免連續抽象追問。", "outcome": "對立與防衛感下降，個案開始說出自己真正願意嘗試的理由（改變談話），而非表面敷衍。", "limits": "完整動機式晤談需受過系統訓練；此處聚焦於治療師在職能對話中落實 MI 精神，不應把 MI 簡化成機械式問句清單。", "theories": ["MI", "IRM"]}, {"id": "m_mi_ruler", "group": "g_moti", "title": "重要性與信心尺（區分價值、信心與準備度）", "scenario": "個案對重返某項生活角色或外出一直拖延，分不清是他根本不在乎，還是其實很在乎但怕失敗。", "understand": "「不想做」在臨床上有截然不同的兩種狀態：覺得重要（8分）但沒信心（2分），跟有信心（8分）但覺得不重要（2分），介入方向完全相反。", "question": "「如果 0 到 10 分，『重新跟老朋友見面』對你有多重要？那你現在對自己能自在完成這件事，有幾分信心？」", "otIdea": "畫出一條 0–10 視覺尺，追問「為什麼是 3 分而不是 0 分？」來喚起既有資源；若信心低就回到環境支持與微任務設計，若重要性低則直接尊重並改探其他真正在乎的生活面向。", "aphasia": "直接拿大字體 0–10 視覺量尺或 5 格圖示條讓個案用手指出位置，搭配簡單是非確認句協助表達原因。", "outcome": "治療師與個案快速對齊真正卡點，不再對「其實沒信心」的人拚命說教，也不對「根本不在乎」的事硬推目標。", "limits": "對嚴重數字概念缺損或病識感明顯受損者，應改用具體生活情境比較，不強求給分。", "theories": ["MI", "Self-Efficacy"]}, {"id": "m_supported_decision", "group": "g_moti", "title": "支持性決策（重度失能與溝通障礙的尊嚴）", "scenario": "重度偏癱合併失語或臥床的長輩，所有起居與復健目標都由家屬和團隊直接拍板，本人完全淪為被搬動的對象。", "understand": "即使無法自行移動、穿衣或說話，一個人依然擁有表達偏好、說「不」與參與自己生活決策的權利。尊嚴不取決於功能獨立程度。", "question": "（對本人直接說話並看著他）「待會要先擦臉還是先坐起來看窗外？如果你不想做，搖頭或閉眼告訴我就好。」", "otIdea": "建立個人專屬的「溝通與決策方式卡」（註明他如何表示同意／拒絕、需要等幾秒、喜歡聽什麼音樂或穿哪件衣），讓家屬提供背景資訊但把最終決定權還給本人，並在每次處置前徵求同意。", "aphasia": "這正是專為失語與重度失能設計的核心方法：固定使用眼神、點頭、握拳或二選一照片卡，每次只問一件事並等待 10 秒以上。", "outcome": "是否更常主動表達偏好、同意或拒絕（口語、手勢、眼神或圖卡），且家屬能等待本人確認。", "limits": "若涉及重大醫療或財務法定決策能力，仍須依醫療與法律評估程序處理，此方法聚焦於日常生活自主與尊嚴。", "theories": ["SDT", "IRM", "CHIME"]}, {"id": "m_mastery", "group": "g_eff", "title": "精熟經驗設計（重建對自己的信任）", "scenario": "個案在經歷一次打翻熱湯或外出跌倒後，整個人縮回去，認定「我只要一動就會搞砸」。", "understand": "在自我效能理論中，親身做到的「精熟經驗」力量遠大於旁人一百句鼓勵。關鍵是把任務調到「高成功機會且保有適度挑戰」，讓成功感覺起來是真實的、不是被施捨的。", "question": "「如果我們先選一個你覺得『有點挑戰，但準備好就很有把握』的小步驟來試，你會想先試哪一個？」", "otIdea": "與個案共選一件他在乎的日常小任務，先透過環境與工具把意外風險降到最低（但不替他代做關鍵那一下），讓個案完整體會「靠自己完成」的掌控感，再隨信任感回升逐步撤除保護。", "aphasia": "用實物直接示範簡短步驟，讓個案透過親手操作獲得即時成功的正向回饋，不依賴冗長口頭說理。", "outcome": "個案對特定生活情境的恐懼下降，開始願意主動提議嘗試下一個稍難一點的活動。", "limits": "避免設計過於幼稚或毫無挑戰的任務，那反而會讓個案覺得被當小孩看、傷害自我價值。", "theories": ["Self-Efficacy", "OA"]}, {"id": "m_attribution", "group": "g_eff", "title": "具體歸因回饋（讓成功長成內在信心）", "scenario": "個案好不容易完成一件事，卻淡淡地說「那是剛好運氣好／都是你在旁邊扶我啦」。", "understand": "空泛的稱讚（你好棒、好厲害）往往無法說服自我懷疑的個案；唯有把成功具體歸因於「他自己做對了哪個判斷或動作」，才能真正累積個人因果感。", "question": "「剛才這一下沒有滑掉，你注意到自己是先做了什麼調整才穩住的嗎？」", "otIdea": "在活動結束當下，給出具體、客觀且不誇張的回饋（例如：「你剛剛自己先停下來把碗靠緊桌邊再舀，所以湯沒有灑出來」），並引導個案自己講出這次做對的地方。", "aphasia": "搭配手勢指著剛剛成功的那個物件或動作點，用簡短明確的關鍵詞肯定（「你自己先放穩 → 成功！」），搭配真誠眼神。", "outcome": "個案逐漸能辨識自己可控的策略，遇到小失敗時也較不會立刻全盤否定自己。", "limits": "切忌過度吹捧或否定真實困難，失去真實感的稱讚會讓個案不再信任治療師的回饋。", "theories": ["Self-Efficacy", "MOHO"]}, {"id": "m_peer", "group": "g_eff", "title": "同儕與替代經驗（打破孤立與羞恥）", "scenario": "個案覺得「全世界只有我這麼慘、這麼丟臉」，無法想像中風後還能過正常人的生活。", "understand": "與第五套借同儕學家務技巧不同，這裡的重點是透過「跟自己處境相似的人」的真實生命故事，讓個案第一次看見「原來帶著這個身體，還是可以活得有尊嚴、有笑容」。", "question": "「你會不會想看看幾位年齡跟狀況跟你有點像的中風朋友，他們當時是怎麼熬過這一段的？」", "otIdea": "先徵求同意，慎選年齡、功能程度與生活背景相近的過來人故事、影片或小型病友交流（刻意避免拿恢復極佳的「神蹟案例」造成過度比較與二度打擊）。", "aphasia": "優先挑選畫面豐富、有字幕或同為失語症過來人的真實短片，看一段就停下來確認他的感受，不強迫立刻社交。", "outcome": "「只有我這樣」的孤立感與身體羞恥減輕，開始對未來長出具體想像。", "limits": "切忌在未評估情緒承受度下強迫比較「你看人家比你嚴重都能走」，這會造成強烈反效果。", "theories": ["Self-Efficacy", "CHIME"]}, {"id": "m_ba_meaning", "group": "g_eff", "title": "有意義活動與行為活化（重啟愉悅與投入）", "scenario": "個案整天待在沙發盯著電視發呆，說「等我心情變好再來做想做的事」，結果越不動越空虛低落。", "understand": "不同於第五套聚焦建立固定生活作息，這裡聚焦於打破「低落→退縮→失去正向回饋→更低落」的情緒迴圈——透過低負荷但能帶來微小愉悅、掌控或價值感的真實職能，讓情緒慢慢跟上行動。", "question": "「以前有沒有哪件花不到 15 分鐘、不用太費力，但做完會讓你覺得『今天沒有白過』的小事？」", "otIdea": "盤點個案的「愉悅 × 掌控 × 價值 × 體力負荷」平衡點，每週先安插 2–3 個不具治療考核壓力的純粹滋養活動（聽老歌配手沖咖啡香、陽台澆花、看孫子畫畫），事後留意心情微妙變化。", "aphasia": "用生活休閒照片卡挑選 2 個喜歡的小活動，活動後用表情圖示簡單核對「喜歡／還好／太累」。", "outcome": "個案開始重新體驗生活裡的小確幸與投入感，不再把整天都困在復健與等待之中。", "limits": "若個案已達中重度憂鬱且伴隨強烈無望感或輕生意念，不可單靠活動安排取代精神科／心理治療，應立即啟動醫療共照。", "theories": ["BA", "MOHO"]}, {"id": "m_role_core", "group": "g_role", "title": "角色核心元素拆解", "scenario": "一位原本每天煮飯給家人吃的媽媽，中風後無法獨自烹調，覺得自己已經失去家庭中的價值。", "understand": "煮飯對她而言，可能代表照顧家人、表達關愛、維持家庭傳統或展現專長。當執行方式受限時，角色背後的核心精神依然可以透過不同環節被保留下來。", "question": "「以前煮飯給家人吃的時候，你最喜歡、最有成就感的是哪個部分？」", "otIdea": "把原本的大角色拆成多個核心元素——共同探索決定菜單、試味道、傳授拿手食譜、口頭指導家人烹調，或重新參與本人有興趣且安全的料理步驟（如挑菜、調味）。", "aphasia": "使用過去料理的照片、食物圖片及具體選項，提供充分反應時間並透過不同方式確認本人意願。家屬可提供背景資訊，但不能直接代替本人決定。", "outcome": "個案重新體驗自己重視的家庭角色，出現本人願意持續投入的活動。", "limits": "不強迫恢復過去所有家庭責任，也不將「能不能幫忙煮飯」視為衡量個人價值的標準。", "theories": ["MOHO", "OA"]}, {"id": "m_reciprocity", "group": "g_role", "title": "重新發現貢獻與互惠的可能", "scenario": "個案長期接受家人把屎把尿與全方位照顧，覺得自己只剩「單向索取」，在家人面前越來越抬不起頭。", "understand": "人天生渴望在關係裡有來有往（互惠）。但立場必須極度清楚：**一個人即使完全沒有生產力、無法幫助家人，也依然具有價值**；這裡是在「本人有意願」的前提下，創造讓他也能付出關愛與互惠的機會。", "question": "「如果完全不是義務、也不需要勉強，有沒有一件你很樂意為家人或朋友做的小事？」", "otIdea": "發掘不靠體力也能完成的互惠行動——例如當孫子說故事的對象、幫忙碌的子女聽心事、挑選家裡要買的水果、把剛烘好的毛巾疊整齊，讓關係從「單向照顧」找回一點「雙向流動」。", "aphasia": "由本人從家庭日常照片卡中選出願意參與的小互惠，並提醒家屬真誠道謝，切勿把它變成新的功課壓力。", "outcome": "個案在家庭關係中重新感到自己是被需要、有溫度的成員，愧疚與自卑感減輕。", "limits": "絕不可把「能否貢獻」變成自我價值的條件；若個案當下只想安心被照顧或休息，應完全尊重。", "theories": ["MOHO", "CHIME", "SDT"]}, {"id": "m_oa_experiment", "group": "g_role", "title": "職能調適與共同實驗（去考試化）", "scenario": "個案只要換新方法試做失敗一次就大發脾氣或徹底放棄，覺得「這代表我又失敗了」。", "understand": "職能調適（OA）強調人是在面對挑戰時，透過不斷嘗試、評估並微調反應來長出適應力。把練習框定成「我們一起做實驗，看看哪種做法適合你」而不是「測驗你及不及格」，能大幅釋放羞恥壓力。", "question": "「我們今天先不要把它當考試，當作一起測試兩個做法，做完由你來打分數看哪一個比較順手，好嗎？」", "otIdea": "針對一個個案想重拾的角色活動，事先設計 2 種不同做法一起試做，做完由個案本人評估「順不順手、累不累、舒不舒服」，並一起修改成他的專屬版本。", "aphasia": "準備兩種實際工具或做法現場試用，讓個案直接用「讚／還好／不要」手勢或圖卡決定留哪一個。", "outcome": "個案面對卡關時較能保持彈性，從「我失敗了」轉為「這個方法不適合我，換一個試試」。", "limits": "實驗過程中治療師須把評估主導權交給本人，不要暗中強推自己認為最標準的做法。", "theories": ["OA", "MOHO"]}, {"id": "m_self_directed", "group": "g_role", "title": "自我導向生活計畫（不再為治療師而練）", "scenario": "個案在治療室非常配合，但每當問「你以後想過什麼生活」卻一臉茫然，復健完全圍繞著治療師的課表轉。", "understand": "真正的職能認同重建，最終要從「為了讓治療師或家屬滿意而練習」，轉移回「為了我自己想過的生活而行動」，包括有權利決定哪些角色要保留、哪些要放下。", "question": "「如果接下來三個月沒有治療師在旁邊盯著，你最想留住自己生活裡的哪一件事？哪一件事其實你想先放下了？」", "otIdea": "在復健中後期刻意退居幕後，陪個案用自己的語言勾勒 1–2 個真正屬於他自己的生活方向（而非量表分數），並確認他知道遇到變化時可以怎麼自己調整或求助。", "aphasia": "用「想留住的事／想放下的事」兩張板子搭配生活照片卡，由本人親手貼上自己的選擇，再與家屬對齊。", "outcome": "個案開始主動提出屬於自己的生活與復健想法，減少對治療師指令的依賴。", "limits": "對剛經歷急性中風、仍在震驚期或重度認知缺損者，不應過早要求規劃長遠人生，應先穩定當下安全感。", "theories": ["MOHO", "SDT", "CHIME"]}, {"id": "m_graded_social", "group": "g_soc", "title": "漸進式社會參與（降低社交羞恥門檻）", "scenario": "個案中風後半年足不出戶，連去巷口剪頭髮或跟老友吃飯都因為怕被盯著看而一口回絕。", "understand": "這裡採職能治療的「漸進式社會參與」（不同於心理師的正式暴露治療）：由本人挑選最安全、在意且願意試的社交情境，先處理環境與溝通準備，再一步步把生活圈往外推。", "question": "「如果要選一個你最不會覺得彆扭的地方，只待 20 分鐘就回家，你會選哪裡、跟誰一起？」", "otIdea": "1. 由本人決定階梯（如：先請一位熟友來家裡喝茶 → 離峰時段去熟悉早餐店 → 參加短時間聚會）；2. 事先預演一句自在面對他人好奇目光或詢問的話術；3. 事先確認座位動線與離場退路。", "aphasia": "預先準備個人化溝通卡（如「我中風過，講話比較慢，謝謝你等我」），並先從有熟人陪伴的安靜場所開始。", "outcome": "個案逐步重返社區與社交場合，對他人目光的焦慮感隨正向經驗累積而下降。", "limits": "本方法屬職能參與支持，不等同臨床心理學之正式暴露治療（Exposure Therapy）；若伴隨嚴重社交恐懼症或恐慌發作，應轉介心理專業。", "theories": ["CHIME", "Self-Efficacy", "OA"]}, {"id": "m_family_dignity", "group": "g_soc", "title": "家庭尊嚴與尊重（避免病人認同固化）", "scenario": "家屬在診間或親友面前習慣用「對小孩說話」的口氣替個案回答，或當眾細數他哪裡不會做，讓個案當場低頭不語。", "understand": "不同於第五套討論家務分工，這裡處理的是家庭內的「身分與尊嚴」。當家人把配偶或父母當成沒有判斷力的「病人」，會無意間把對方推向自我貶低與徹底退縮。", "question": "（對家屬同理後引導）「我知道你很擔心他累或講不清楚；如果我們練習先讓他說完、或在隱私空間再討論困難，你覺得對他的心情會有什麼差別？」", "otIdea": "在會談中以身作則（永遠直接看著本人說話、詢問意見、維護身體與對話隱私），並與家屬具體約定「成人對成人互動」三個小守則：不當眾代答、不在外人面前討論失能細節、先問意願再幫忙。", "aphasia": "教導家屬「先給本人 10 秒表達、再用簡單是非句確認」，把「替他發言」轉成「幫他翻譯確認」。", "outcome": "個案在家庭對話中的尊嚴與參與度提升，較少出現羞辱感或沉默抗拒。", "limits": "引導家屬時須先承接家屬的焦慮與辛苦，避免以指責口氣讓家屬產生愧疚或防衛。", "theories": ["IRM", "SDT", "MOHO"]}, {"id": "m_community_bridge", "group": "g_soc", "title": "同儕支持與社區角色媒合", "scenario": "原本的朋友因為生活步調不同漸漸失聯，個案每天只跟照顧者與復健人員互動，感到徹底與社會脫節。", "understand": "歸屬感（Belonging）是人撐過漫長復健的重要力量。除了原有社交圈，中風後也能透過新的同儕團體、社區據點、興趣班或志工角色長出新的歸屬位置。", "question": "「除了看醫生跟做復健之外，你希不希望每個禮拜有一個地方，大家認識你不是因為你是病人，而是因為你們有共同興趣？」", "otIdea": "依個案興趣盤點台灣在地資源（社區關懷據點、樂齡學習中心、中風病友協會、身障友善藝文／運動社團），先陪個案一起看照片或電話確認無障礙環境，再安排首次低壓體驗。", "aphasia": "優先尋找具友善溝通氛圍的失語症病友支持團體或手語／繪畫／園藝等非高度依賴口語的興趣社團。", "outcome": "個案重新建立至少一個滿意且持續的人際歸屬場域，生活不再只剩醫院與家裡。", "limits": "尊重內向者或原本就喜歡獨處的個人特質，不強迫每個人都要參加團體社交。", "theories": ["CHIME", "Doing/Being/Becoming/Belonging"]}, {"id": "m_diverse_social", "group": "g_soc", "title": "多元與低負荷社交參與方式", "scenario": "個案體力差、容易疲勞或交通不便，無法參加兩三小時的聚餐，久而久之乾脆全面斷聯。", "understand": "維持人際連結不一定非得「出門吃大餐」；透過調整形式、時間長度與輔助科技，在體力有限下依然能保有溫暖的社會連結。", "question": "「如果出門聚餐太累，有沒有哪種比較省力的方式（例如傳語音、分享照片、或請老友來坐半小時）能讓你跟大家保持聯絡？」", "otIdea": "協助設計低負荷社交工具：教導單手操作 LINE 語音輸入／傳貼圖、在群組分享自己種的盆栽或生活照、約定每週一次 15 分鐘固定視訊通話，或把聚會改成自宅短時間下午茶。", "aphasia": "運用 LINE 照片分享、表情貼圖、預設常用語音／文字按鈕，讓溝通不必靠長段打字也能維持溫度。", "outcome": "即使外出受限，個案仍能持續與親友保持雙向互動，顯著減輕孤立感。", "limits": "需考量個案對手機科技的操作能力與視力／認知負荷，先協助簡化介面再導入。", "theories": ["CHIME", "OA"]}], "commPitfalls": [{"pitfall": "「你要正向一點、不要想那麼多。」", "better": "「最近這段時間，有哪些事情讓你覺得特別難受或委屈？」", "why": "強迫正向會讓個案覺得自己的痛苦不被允許，反而關上溝通的門。"}, {"pitfall": "「你明明就做得到，剛剛不是做很好嗎？」", "better": "「在這裡做跟回到家裡做，對你來說最不一樣的地方是什麼？」", "why": "把卡關簡化成不夠努力，容易忽略環境、羞恥感或疲勞的真實落差。"}, {"pitfall": "「你要對自己有信心啊！」", "better": "「這件事裡面，哪一個部分現在讓你最沒有把握？」", "why": "信心不是靠口頭要求出來的，先找出沒把握的點才能一起設計安全體驗。"}, {"pitfall": "「你不能放棄，要繼續加油！」", "better": "「練了這麼久真的很累；現在的復健內容，還符合你想要的生活方向嗎？」", "why": "把疲乏當成放棄，會錯過重新校準個人意義與目標的關鍵機會。"}, {"pitfall": "「你至少還可以做這些，已經比很多人好了。」", "better": "「在現在能做的事情裡面，有沒有哪一件是你自己真的想做的？」", "why": "往下比較常引發罪惡感而非安慰；重點是這件事對本人有沒有意義。"}, {"pitfall": "「你要接受現在的自己。」", "better": "「你最懷念以前生活中的哪一部分？現在有哪些部分你想先保住？」", "why": "「接受」是漫長歷程的結果，不是治療師可以下達的指令。"}], "theoryGroups": [{"cat": "一、職能治療核心架構", "items": [{"name": "人類職能模式（MOHO）", "understand": "理解意志（個人因果感、價值、興趣）、習慣化（習慣與內化角色）、主觀身體經驗（Lived Body）如何共同形塑職能認同與職能勝任。", "impact": "引導治療師不只練身體技巧，更從角色、價值與個人因果感設計真實職能介入。", "limit": "本網站的雙軸思考圖是依 MOHO 延伸的臨床思考輔助，非正式標準化 MOHO 評量。", "id": "MOHO", "methods": ["m_values_compass", "m_narrative", "m_attribution", "m_ba_meaning", "m_role_core", "m_reciprocity", "m_oa_experiment", "m_self_directed", "m_family_dignity"]}, {"name": "職能調適（Occupational Adaptation, OA）", "understand": "理解人如何在面對身體與環境挑戰時，透過不斷嘗試、評估與修正長出內在適應能力。", "impact": "把復健從「治療師打分數」轉成「共同做生活實驗」，由個案本人評估做法是否滿意。", "limit": "需個案具備基本參與評估能力；重度認知缺損者須簡化回饋方式。", "id": "OA", "methods": ["m_mastery", "m_role_core", "m_oa_experiment", "m_graded_social", "m_diverse_social"]}, {"name": "Doing / Being / Becoming / Belonging", "understand": "理解職能不只是「做事情（Doing）」，同時也承載「我是誰（Being）」「我想成為誰（Becoming）」與「我屬於哪裡（Belonging）」。", "impact": "貫穿全站的核心視角——這四個面向互相影響而非單向線性流程。", "limit": "屬哲學與概念框架，臨床須轉譯為具體生活活動與對話。", "id": "DBBB", "methods": ["m_community_bridge"]}, {"name": "意向性關係模式（IRM）", "understand": "理解治療師本身的互動模式、期待與自我覺察（治療性自我運用）如何直接影響個案的安全感與動機。", "impact": "提醒治療師覺察自己是否在無意間說教、催促或強加期待，彈性切換共情、合作、鼓勵或問題解決模式。", "limit": "強調治療關係品質，仍須搭配實質職能介入與環境支持。", "id": "IRM", "methods": ["m_autonomy_choice", "m_mi_ambivalence", "m_supported_decision", "m_family_dignity"]}]}, {"cat": "二、理解失落與認同中斷", "items": [{"name": "生命傳記斷裂（Biographical Disruption）", "understand": "理解重大疾病為何會讓人覺得過去的人生故事突然中斷、身體變得陌生、未來失去連續性。", "impact": "幫助治療師同理「我以前什麼都會」背後的認同衝擊，透過職能敘事修補自我連續性。", "limit": "屬社會學與質性健康研究概念，用於臨床理解而非診斷工具。", "id": "Biographical Disruption", "methods": ["m_narrative"]}, {"name": "雙軌哀傷模式（Dual Process Model）", "understand": "理解面對重大失落時，人本來就會在「面對失落悲傷」與「試探新生活重建」兩軌間來回擺盪。", "impact": "支持「接受與希望並存」，不再強迫個案走單一線性的「否認→接受」階段。", "limit": "原為喪親研究發展之理論，此處係借用其概念觀點，並非已驗證之中風專屬心理介入法。", "id": "Dual Process Model", "methods": ["m_dual_track"]}]}, {"cat": "三、動機、自我效能與心理介入觀點", "items": [{"name": "動機式晤談（MI）", "understand": "理解「想進步又怕失敗／不想像病人」的內在矛盾是人之常情，而非故意抗拒。", "impact": "以合作、接納、慈悲與喚起的精神對話，尊重個案最終可能做出與治療師期待不同的選擇。", "limit": "完整 MI 需系統訓練；本系統呈現職能對話中的應用精神，不可簡化為話術套招。", "id": "MI", "methods": ["m_mi_ambivalence", "m_mi_ruler"]}, {"name": "接納與承諾治療（ACT）", "understand": "理解如何區分「受限的具體目標」與「可延續的核心價值」，以及帶著焦慮與不適仍能朝價值行動的心理彈性。", "impact": "運用價值羅盤與小步行動，幫助卡在「沒全好就不要過生活」的個案跨出第一步。", "limit": "正式 ACT 屬心理治療專業；OT 運用其價值與行動概念時，嚴重情緒困擾仍須轉介心理專業。", "id": "ACT", "methods": ["m_dual_track", "m_values_compass", "m_act_step"]}, {"name": "自我決定理論（SDT）", "understand": "理解人的內在動機仰賴三大基本心理需求：自主感（Autonomy）、勝任感（Competence）、關係連結（Relatedness）。", "impact": "檢核復健與家庭環境是否剝奪了個案的選擇權，刻意歸還真實決策與尊重。", "limit": "文化與家庭互動差異會影響自主表達方式，須尊重家庭脈絡。", "id": "SDT", "methods": ["m_autonomy_choice", "m_supported_decision", "m_reciprocity", "m_self_directed", "m_family_dignity"]}, {"name": "自我效能理論（Self-Efficacy）", "understand": "理解「我相信自己做得到嗎」來自四大來源：精熟經驗、替代經驗、口語回饋與身心狀態解讀。", "impact": "設計高成功機會的職能體驗、具體歸因回饋與合適同儕示範；並明確區分自我效能與自我價值。", "limit": "提升單一任務效能感不等於修復整體自我價值或處理重度憂鬱。", "id": "Self-Efficacy", "methods": ["m_mi_ruler", "m_mastery", "m_attribution", "m_peer", "m_graded_social"]}, {"name": "行為活化（BA）與跨專業心理介入（CBT／PST）", "understand": "BA 解釋如何用有意義與愉悅感的小活動打破「低落→不動→更低落」循環；CBT（認知行為）與 PST（問題解決治療）則為中風臨床指引中常見之心理介入方向。", "impact": "OT 善用日常滋養活動落實行為活化，同時清楚認識 CBT／PST 以利與臨床心理師、精神科團隊跨專業共照。", "limit": "正式 CBT、PST 與針對重度憂鬱之 BA 療程須由具訓練之心理醫療專業主導。", "id": "BA", "methods": ["m_ba_meaning"]}]}, {"cat": "四、整體復元觀點", "items": [{"name": "CHIME 個人復元架構", "understand": "從連結（Connectedness）、希望（Hope）、認同（Identity）、意義（Meaning）、賦權（Empowerment）五面向檢視生活是否真正展開。", "impact": "提醒復健團隊不只盯著身體分數，更要檢視這五根支柱是否缺了哪一根。", "limit": "源自精神健康個人復元研究，此處作為中風生活重建之臨床思考鏡片，非已驗證之中風復健評量工具。", "id": "CHIME", "methods": ["m_supported_decision", "m_peer", "m_reciprocity", "m_self_directed", "m_graded_social", "m_community_bridge", "m_diverse_social"]}]}], "tools": [{"name": "Role Checklist v3（角色檢核表）", "use": "盤點個案過去、現在與未來看重的生活角色（如父母、工作者、朋友、興趣玩家），作為角色重建起點。", "note": "屬結構化自我報告工具，須確認正式授權與中文適用版本。"}, {"name": "OSA（職能自我評估）", "use": "依 MOHO 發展，讓個案自評各項日常表現的勝任感與個人重視程度，找出「很重視但做不好」的優先焦點。", "note": "對認知或失語受限者需調整呈現與確認方式。"}, {"name": "COPM（加拿大職能表現測驗）", "use": "以個案為中心找出最在乎的 1–5 件日常問題，分別評定「表現」與「滿意度」，追蹤有意義的變化。", "note": "屬半結構化訪談，須依手冊規範施測。"}, {"name": "SSEQ（中風自我效能問卷）", "use": "了解中風個案對日常活動與自我管理任務的信心程度，協助辨識低效能區。", "note": "反映特定任務信心，不等同整體自我價值或憂鬱評估。"}, {"name": "OPHI-II（職能表現歷史訪談第二版）", "use": "深入探索個案的職能認同、職能勝任與生活敘事脈絡，特別適合面對深度認同斷裂的個案。", "note": "訪談時間較長且需熟悉 MOHO 臨床運用，可作為深度延伸工具。"}, {"name": "PHQ-9 ／ GAD-7（憂鬱與焦慮篩檢紅旗）", "use": "快速篩檢中風後憂鬱、焦慮與自傷意念紅旗，作為啟動醫療共照與轉介之客觀參考。", "note": "非診斷工具；失語症或重度認知缺損者須改採觀察型或溝通輔助評估並由醫療團隊確認。"}], "cases": [{"tag": "教學情境範例一｜年輕型中風與人生中斷", "title": "38 歲工程師爸爸：手腳已能走，卻覺得自己「毀了一家人的人生」", "context": "右側偏癱輕中度、已可獨立行走與基本自理，但原為家中經濟支柱與愛帶兩個孩子露營的爸爸。中風後拒絕聯絡同事、拒絕帶孩子出門，常說「我現在只會拖累別人，沒全好我哪都不去」。", "thinking": "若只從 01 上肢或 04 自理看，他功能算不錯；但從第六套切入，真正卡死他的是「生命傳記斷裂」「職場與父親角色剝奪」以及「把完全恢復當作重啟生活的唯一條件」。", "action": "1. 先以雙軌觀點承接他的不甘心，不說教「你要正向一點」；2. 透過價值羅盤拆解「露營」背後的價值是「跟孩子一起探險與當孩子的靠山」；3. 拆解父親角色元素：改從週末在家陽台跟孩子搭小帳篷、教孩子看地圖規劃短程公園野餐開始（Doing→Being→Becoming→Belonging）；4. 同步與主治醫師確認情緒紅旗，並於他準備好時再開啟漸進式職務評估。", "observe": "開始願意在週末主動規劃與孩子的親子小活動，不再把「沒回到原本薪水」等同於「我不是好爸爸」。", "concepts": ["biographical_disruption", "role_identity", "hope_future"], "methods": ["m_dual_track", "m_values_compass", "m_role_core"]}, {"tag": "教學情境範例二｜重度失能者的自主性與尊嚴", "title": "72 歲重度偏癱長輩：臥床與輪椅依賴下，全面沉默與拒絕復健", "context": "重度左側偏癱合併中度疲勞，穿衣、轉位、如廁皆需大量協助。家屬非常孝順但事事代辦且替他回答醫師問題；長輩越來越少開口，常說「反正我說了也沒用，隨便你們」。", "thinking": "先透過 10 類鑑別排除重度憂鬱與疼痛後，發現核心卡點是「自主性長期受限」與「病人認同固化」——當生活裡沒有任何一件事能自己作主，沉默就是最後的退縮。", "action": "1. 啟動支持性決策：治療師每次互動都直接看著長輩本人徵求同意，每天歸還 3 個有真實影響力的選擇（早上穿哪件衣、下午聽哪台廣播、決定今天要不要下床坐客廳）；2. 家庭尊嚴引導：同理家屬的辛苦後，約定「不當眾代答、先問本人意願」；3. 角色核心拆解：長輩過去最愛打理家裡採買與品茶，改請他每週決定兩道家裡晚餐菜單並負責試茶味（重新發現互惠可能，不強求體力貢獻）。", "observe": "長輩開始主動表達穿著與口味偏好，並願意自行決定移至客廳參與家人對話；家屬學會先詢問再協助。", "concepts": ["autonomy", "self_worth", "role_identity"], "methods": ["m_supported_decision", "m_autonomy_choice", "m_family_dignity", "m_reciprocity"]}, {"tag": "教學情境範例三｜失語症與身體羞恥下的自我表達", "title": "61 歲愛下廚與串門子的媽媽：失語後不出門，見熟人就躲回房間", "context": "中度表達型失語症合併右手無力，中風前是鄰里裡最熱心、最愛分享拿手菜的靈魂人物。現在講話卡頓、吃飯偶爾掉菜，覺得非常丟臉，拒絕所有親友來訪。", "thinking": "核心交織了「表達型失語的溝通挫折」「身體意象與社交羞恥」以及「煮飯照顧者角色中斷」。若用傳統純口語訪談談心理調適，只會讓她更挫折。", "action": "1. 全程導入支持性溝通：請家人帶來過去料理與聚會照片，用「三選一照片卡＋點頭確認」讓她親自選出最想保住的生活片段（原來她最在乎的是「教媳婦做拿手滷肉」跟「跟最要好的兩位鄰居喝茶」）；2. 角色元素拆解：她在廚房坐著指點步驟、試味道，把食譜傳給媳婦；3. 漸進式社會參與：先準備溝通小卡（「我中風過，講話慢一點，謝謝等我」），由她決定先請一位最熟的鄰居來家裡坐 20 分鐘，再搭配 LINE 傳美食照片維繫互動。", "observe": "開始願意用手機傳滷肉照片給老友、主動比手畫腳參與廚房討論，見到熟人不再躲進房裡。", "concepts": ["stigma_shame", "body_image", "belonging"], "methods": ["m_role_core", "m_graded_social", "m_diverse_social"]}], "irmModes": [{"mode": "倡議（Advocating）", "desc": "協助爭取個案應有的選擇權、環境資源與尊嚴，避免其聲音被忽略。"}, {"mode": "合作（Collaborating）", "desc": "把個案當作平等夥伴，共同討論目標、設計實驗並由本人評估滿意度。"}, {"mode": "同理（Empathizing）", "desc": "先停下來承接失落、委屈與恐懼，不急著給建議或強迫正向。"}, {"mode": "鼓勵（Encouraging）", "desc": "在個案猶豫時給予真實且具體的支持與信心肯定，陪伴跨出可承受的一步。"}, {"mode": "指導（Instructing）", "desc": "當個案需要清楚架構或安全步驟時，提供簡明具體的資訊與示範。"}, {"mode": "問題解決（Problem-solving）", "desc": "與個案一起拆解環境、工具或社交情境中的具體障礙，找出替代方案。"}], "adaptations": [{"cond": "失語症", "guide": "使用支持性溝通（實物、生活照片卡、關鍵字書寫、二選一或三選一確認）、放慢語速並給予充分等待時間。切記：不可將微笑或單次點頭直接視為已充分理解並同意。"}, {"cond": "重度肢體失能（無失語）", "guide": "個案語言與思考可能完全清楚，不需要簡化對話；重點改為適配操作方式、提供支持性參與（口頭指揮、決策、挑選）與完整自主決策權。"}, {"cond": "認知障礙", "guide": "減少開放式與高度抽象的假設提問，改採具體生活情境選項、一次只討論一件事、分段探索並搭配視覺紀錄。"}, {"cond": "中風後疲勞", "guide": "縮短單次會談與活動時間、降低同時呈現的訊息量、安排在電量較佳時段並主動保留休息空間。"}], "references": [{"cat": "中風後認同與心理經驗核心研究（用於理解患者經驗，非單一介入療效證據）", "items": [{"title": "Martin-Saez MM, James N. The experience of occupational identity disruption post stroke: a systematic review and meta-ethnography. Disabil Rehabil. 2021;43(8):1044-1055.", "url": "https://pubmed.ncbi.nlm.nih.gov/31373246/", "note": "探討中風後職能認同中斷、自我價值、自我連續性與職能參與的核心系統性回顧。"}, {"title": "Lo TLT, Lee JLC, Ho RTH. Recovery beyond functional restoration: a systematic review of qualitative studies of the embodied experiences of people who have survived a stroke. BMJ Open. 2023;13(2):e066597.", "url": "https://pubmed.ncbi.nlm.nih.gov/36759032/", "note": "整合 34 篇質性研究，探討中風後身體意象、與自己／他人／世界斷裂到重新連結的歷程。"}, {"title": "Hole E, Stubbs B, Roskell C, Soundy A. The patient's experience of the psychosocial process that influences identity following stroke rehabilitation: a metaethnography. ScientificWorldJournal. 2014;2014:349151.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3927748/", "note": "探討中風復健過程中影響自我認同演變的心理社會歷程。"}, {"title": "Hall J, van Wijck F, Kroll T, Bassil-Morozow H. Stroke and liminality: narratives of reconfiguring identity after stroke and their implications for person-centred stroke care. Front Rehabil Sci. 2024;5:1477414.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651291/", "note": "以敘事觀點探討中風後過渡狀態與重新建構自我認同對以人為中心照護的啟示。"}]}, {"cat": "中風臨床實務指引", "items": [{"title": "Canadian Stroke Best Practice Recommendations (7th ed., Part Three): Rehabilitation, Recovery, and Community Participation Following Stroke.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12928792/", "note": "涵蓋情緒與憂鬱、睡眠、疲勞、生活角色、人際與親密關係、職涯與社區參與之最新指引。"}, {"title": "Lanctôt KL et al. Canadian Stroke Best Practice Recommendations: Mood, Cognition and Fatigue following Stroke (6th ed. update 2019). Int J Stroke. 2020;15(6):668-688.", "url": "https://pubmed.ncbi.nlm.nih.gov/31221036/", "note": "強調情緒、認知、疲勞與語言障礙之交互影響及跨專業共照原則。"}]}, {"cat": "核心理論與跨領域借用來源", "items": [{"title": "Hitch D, Pépin G, Stagnitti K. In the footsteps of Wilcock, Part two: The interdependent nature of doing, being, becoming, and belonging. Occup Ther Health Care. 2014;28(3):247-263.", "url": "https://pubmed.ncbi.nlm.nih.gov/24694178/", "note": "闡述 Doing、Being、Becoming、Belonging 四面向互為關聯而非單向線性階段。"}, {"title": "Stroebe M, Schut H. The dual process model of coping with bereavement: rationale and description. Death Stud. 1999;23(3):197-224.", "url": "https://pubmed.ncbi.nlm.nih.gov/10848151/", "note": "雙軌哀傷模式原始文獻（原為喪親研究，此處借用其失落與重建並存之觀點）。"}, {"title": "Leamy M, Bird V, Le Boutillier C, Williams J, Slade M. Conceptual framework for personal recovery in mental health: systematic review and narrative synthesis (CHIME). Br J Psychiatry. 2011;199(6):445-452.", "url": "https://pubmed.ncbi.nlm.nih.gov/22130746/", "note": "CHIME 個人復元架構原始文獻（源自精神健康領域，此處作為中風生活重建思考鏡片）。"}]}]};
+      const STORAGE_KEY = 'zhizhi_stroke_identity_notes_v1';
+      const VIEW_LABELS = { home: '首頁', inner: '理解內在', self: '探索自我', interventions: '學習介入', evidence: '專業依據' };
+
+      const state = {
+        view: 'home',
+        activeQuoteId: 'q1',
+        activeConceptId: null,
+        activeMethodGroup: 'ALL',
+        highlightMethodId: null,
+        highlightTheoryId: null,
+        openPanels: { concepts: false, comm: true, adapt: false },
+        returnPoint: null,
+        notes: [],
+        memo: '',
+        confirmClear: false
+      };
+
+      function loadNotes() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (raw) {
+            if (Array.isArray(raw.notes)) state.notes = raw.notes;
+            if (typeof raw.memo === 'string') state.memo = raw.memo;
+          }
+        } catch (e) {}
+      }
+      function saveNotes() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ notes: state.notes, memo: state.memo })); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      function isSaved(id) { return state.notes.some(n => n.id === id); }
+      function toggleNote(item) {
+        const y = window.scrollY;
+        const idx = state.notes.findIndex(n => n.id === item.id);
+        if (idx >= 0) {
+          state.notes.splice(idx, 1);
+          showToast('已從重點複習移除');
+        } else {
+          state.notes.push(item);
+          showToast('已加入重點複習：' + item.title);
+        }
+        state.confirmClear = false;
+        saveNotes();
+        // Update note buttons in place without collapsing details or jumping scroll!
+        document.querySelectorAll(`[data-note-id="${CSS.escape(item.id)}"]`).forEach(btn => {
+          const saved = isSaved(item.id);
+          btn.classList.toggle('saved', saved);
+          btn.textContent = saved ? '✓ 已在筆記' : '＋ 加入筆記';
+        });
+        renderDrawer();
+        window.scrollTo(0, y);
+      }
+
+      function noteBtn(id, meta, title, summary) {
+        const saved = isSaved(id);
+        return `<button type="button" class="btn-note ${saved ? 'saved' : ''}" data-note-id="${esc(id)}" data-note-meta="${esc(meta)}" data-note-title="${esc(title)}" data-note-summary="${esc(summary)}">${saved ? '✓ 已在筆記' : '＋ 加入筆記'}</button>`;
+      }
+
+      function renderReturnBar() {
+        if (!state.returnPoint) return '';
+        return `
+          <div class="return-bar">
+            <span>已跳轉檢視相關知識</span>
+            <button type="button" class="btn-subtle" id="returnPrevBtn" style="padding:4px 11px;font-size:12.5px;">← 返回剛才閱讀位置（${esc(state.returnPoint.label)}）</button>
+          </div>
+        `;
+      }
+
+      function renderHome() {
+        return `
+          <section class="hero-card">
+            <span class="eyebrow">中風後，重新找回自己</span>
+            <h1>能力回來了，為什麼生活還是空空的？重建的不只是動作，而是「我是誰」</h1>
+            <p>許多中風個案在身體功能穩定、環境與輔具也都到位之後，依然封閉在家、不想出門，或覺得自己只是拖累家人的病人。當原本熟悉的人生腳本被切斷，心理調適、生活角色與職能認同往往才是決定他願不願意再次投入生活的關鍵。</p>
+            <div class="soul-banner">復健不只是在恢復一個人能做的事情，也在支持他重新找到自己想過的生活。</div>
+          </section>
+
+          <div class="sec-head">
+            <h2>四個閱讀方向（無須依序使用，可依當下臨床需要自由切入）</h2>
+            <span>收錄 8 種常見臨床話語・12 項核心概念・10 類鑑別・6 大角色重建・20 項職能介入與核心研究文獻</span>
+          </div>
+          <div class="grid-2">
+            <article class="map-card" style="border-top:4px solid var(--warm);">
+              <div>
+                <span class="eyebrow warm" style="margin-bottom:4px;">理解內在</span>
+                <h3>他正在經歷什麼？</h3>
+                <p>從常見的臨床話語切入，探索背後可能的失落、情緒、羞恥、自我效能與自我價值，並透過 10 類整合鑑別表避免過早下結論。</p>
+              </div>
+              <div class="map-actions">
+                <button type="button" class="btn-warm" style="flex:1;" data-nav="inner">從臨床話語與內在概念開始 →</button>
+              </div>
+            </article>
+
+            <article class="map-card" style="border-top:4px solid var(--accent);">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;">探索自我</span>
+                <h3>他在乎什麼？想成為怎樣的人？</h3>
+                <p>從「接受與希望並存」出發，運用 Doing／Being／Becoming／Belonging、職能認同×勝任雙軸思考、6 大生活角色（含放下角色）與 CHIME 五軸探索方向。</p>
+              </div>
+              <div class="map-actions">
+                <button type="button" class="btn-primary" style="flex:1;" data-nav="self">進入自我與生活角色探索 →</button>
+              </div>
+            </article>
+
+            <article class="map-card" style="border-top:4px solid var(--accent);">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;">學習介入</span>
+                <h3>我還能如何透過職能陪伴他？</h3>
+                <p>5 大類、20 項具備職能治療特色的具體介入做法（含臨床問句、職能構想、失語／肢體／認知／疲勞調整、觀察方向與界線），融入 IRM 互動模式與溝通地雷替換。</p>
+              </div>
+              <div class="map-actions">
+                <button type="button" class="btn-primary" style="flex:1;" data-nav="interventions">瀏覽 20 項職能介入工具箱 →</button>
+              </div>
+            </article>
+
+            <article class="map-card" style="border-top:4px solid #334155;">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;background:#F1F5F9;color:#334155;border-color:#CBD5E1;">專業依據</span>
+                <h3>這些方法背後的原理、研究與案例是什麼？</h3>
+                <p>整理四大類核心理論（可雙向連結至對應方法）、評量索引、3 篇深度教學案例，以及 9 篇可追溯之 PubMed／PMC 核心研究與指引來源。</p>
+              </div>
+              <div class="map-actions">
+                <button type="button" class="btn-primary" style="flex:1;background:#1F2825;border-color:#1F2825;" data-nav="evidence">查閱理論、研究文獻與案例 →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="sec-head">
+            <h2>你是否也聽過患者這樣說？（點擊一種常見臨床話語直接探索）</h2>
+            <span>從熟悉的臨床語句連到可能因素、核心概念與職能做法</span>
+          </div>
+          <div class="quote-chip-grid">
+            ${DATA.quotes.map(q => `
+              <button type="button" class="quote-btn" data-jump-quote="${q.id}">
+                <span>${esc(q.text)}</span>
+                <span style="opacity:.65;font-size:13px;">→</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderInner() {
+        const curQ = DATA.quotes.find(q => q.id === state.activeQuoteId) || DATA.quotes[0];
+        const activeC = state.activeConceptId ? DATA.concepts[state.activeConceptId] : null;
+        return `
+          <section class="hero-card">
+            <span class="eyebrow warm">理解內在</span>
+            <h1>他正在經歷什麼？從臨床話語探索背後可能的卡點</h1>
+            <p>患者說不想復健、沒動機、只想回到以前，背後可能交織著心理失落、身體羞恥、神經性淡漠、疲勞、溝通受阻或自主權受限。以下整理的是<strong>可能的臨床假設</strong>，用來幫助釐清而非過早定論。</p>
+          </section>
+
+          <div class="sec-head">
+            <h2>一、從 8 種常見臨床話語切入探索</h2>
+            <span>點選任一句話，查看可能因素、溝通避雷、核心概念與對應介入</span>
+          </div>
+          <div class="quote-chip-grid">
+            ${DATA.quotes.map(q => `
+              <button type="button" class="quote-btn ${q.id === curQ.id ? 'active' : ''}" data-select-quote="${q.id}">
+                <span>${esc(q.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="quote-detail">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+              <div>
+                <span class="pill pill-warm">臨床假設與探索</span>
+                <h3 style="margin:8px 0 6px;font-size:18px;">${esc(curQ.text)}</h3>
+              </div>
+              ${noteBtn('q-' + curQ.id, '理解內在・臨床話語', curQ.text, curQ.understand + '｜問句：' + curQ.ask)}
+            </div>
+            <p style="margin:6px 0 12px;font-size:14.5px;color:var(--ink-sub);">${esc(curQ.understand)}</p>
+
+            ${curQ.safetyNote ? `<div class="red-flag" style="margin:0 0 14px;"><strong>${esc(curQ.safetyNote)}</strong></div>` : ''}
+
+            <div class="method-grid" style="margin-bottom:14px;">
+              <div class="m-box warm">
+                <strong>常見溝通避雷</strong>
+                ${esc(curQ.avoid)}
+              </div>
+              <div class="m-box">
+                <strong>可以探索的溫和問句</strong>
+                ${esc(curQ.ask)}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);">值得探索的核心概念（點選展開）：</span>
+              ${curQ.concepts.map(cid => {
+                const c = DATA.concepts[cid];
+                return `<button type="button" class="pill pill-click" data-open-concept="${cid}">${esc(c.name)}</button>`;
+              }).join('')}
+            </div>
+
+            ${activeC ? `
+              <div style="margin:10px 0 14px;padding:14px 16px;background:var(--bg-tint);border:1px solid var(--accent-line);border-radius:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>${esc(activeC.name)}（${esc(activeC.en)}）— ${esc(activeC.question)}</strong>
+                  <button type="button" class="icon-x" data-close-concept="1" aria-label="收合概念">×</button>
+                </div>
+                <p style="margin:6px 0;font-size:13.5px;color:var(--ink-sub);">${esc(activeC.summary)}</p>
+                <p style="margin:0 0 8px;font-size:13.5px;color:var(--accent);"><strong>OT 視角：</strong>${esc(activeC.otAngle)}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">對應介入方法：</span>
+                  ${(activeC.methods || []).map(mid => {
+                    const m = DATA.methods.find(x => x.id === mid);
+                    return m ? `<button type="button" class="btn-subtle" style="padding:3px 9px;font-size:12px;" data-jump-method="${mid}">${esc(m.title)} →</button>` : '';
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);">可銜接的職能介入：</span>
+              ${curQ.methods.map(mid => {
+                const m = DATA.methods.find(x => x.id === mid);
+                return m ? `<button type="button" class="btn-subtle" data-jump-method="${mid}">${esc(m.title)} →</button>` : '';
+              }).join('')}
+            </div>
+          </div>
+
+          <details class="panel" data-panel-key="concepts" ${state.openPanels.concepts ? 'open' : ''}>
+            <summary>
+              <span>二、12 個核心心理與職能概念全覽（與上方情境共用資料，點擊展開系統閱讀）</span>
+              <span style="font-size:12.5px;color:var(--accent);">展開／收合 ▾</span>
+            </summary>
+            <div class="panel-body">
+              <div style="margin-bottom:16px;padding:14px 16px;background:var(--warm-soft);border:1px solid var(--warm-line);border-radius:10px;font-size:13.5px;color:var(--ink-sub);">
+                <strong style="color:var(--warm);display:block;margin-bottom:4px;">臨床最容易混淆的兩組關鍵區分：</strong>
+                • <strong>自我效能（做不做得到）≠ 自我價值（值不值得被尊重）</strong>：提升穿衣成功率能改善自我效能，但未必能修復「覺得自己是拖油瓶」的自我價值感。<br>
+                • <strong>職能認同（這件事與我是誰有何關係）≠ 職能勝任（能否維持體現個人認同的參與模式）</strong>：職能勝任不等於單純的動作或自理技巧，即使需要協助仍能活出重視的認同。
+              </div>
+              <div class="grid-3">
+                ${Object.values(DATA.concepts).map(c => `
+                  <div class="card" style="padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                    <div>
+                      <div style="font-size:11.5px;color:var(--accent);font-weight:700;">${esc(c.en)}</div>
+                      <h4 style="margin:3px 0 4px;font-size:15px;">${esc(c.name)}</h4>
+                      <div style="font-size:12.5px;color:var(--warm);font-weight:600;margin-bottom:6px;">${esc(c.question)}</div>
+                      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-sub);">${esc(c.summary)}</p>
+                      <p style="margin:0;font-size:12.5px;color:var(--ink-main);"><strong>OT：</strong>${esc(c.otAngle)}</p>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;padding-top:6px;border-top:1px solid var(--line);">
+                      ${(c.methods || []).map(mid => {
+                        const m = DATA.methods.find(x => x.id === mid);
+                        return m ? `<button type="button" class="pill pill-click" style="font-size:11.5px;padding:3px 8px;" data-jump-method="${mid}">${esc(m.title.split('（')[0])} →</button>` : '';
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </details>
+
+          <div class="sec-head">
+            <h2>三、臨床整合鑑別：當患者說「我什麼都不想做」</h2>
+            <span>多種因素常同時並存，不能憑單一行為直接貼標籤</span>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th style="width:20%;">可能因素</th><th style="width:40%;">值得觀察的線索</th><th style="width:40%;">初步支持方向</th></tr>
+                </thead>
+                <tbody>
+                  ${DATA.differentiation.map(r => `
+                    <tr><td><strong>${esc(r.factor)}</strong></td><td>${esc(r.clues)}</td><td>${esc(r.direction)}</td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div style="padding:14px 18px;background:var(--bg-tint);border-top:1px solid var(--line);font-size:13px;color:var(--ink-sub);line-height:1.65;">
+              <strong>同時須排除之神經與醫療因素（簡要鑑別線索）：</strong>
+              • <strong>中風後情緒失禁（PBA）</strong>：突發、與當下心情不相符且難以自控的哭泣或大笑，未必代表內心憂鬱。<br>
+              • <strong>病識感缺損</strong>：難以察覺自身限制而拒絕練習或冒險，與心理否認不同。<br>
+              • <strong>疼痛、睡眠與藥物</strong>：肩痛、失眠、鎮靜或降壓藥物副作用皆可能造成外觀像「沒動機」的退縮。
+            </div>
+          </div>
+
+          <div class="red-flag">
+            <strong>醫療共照與安全紅旗（重要專業界線）：</strong>
+            不可把所有退縮都當作心理適應，也不可誤以為安排有意義的職能就能取代憂鬱或焦慮治療。<strong>請注意：「持續兩週以上」是重鬱症診斷條件之一，絕不是等待轉介的期限</strong>——只要出現自傷或輕生意念，應立即進行安全風險評估並啟動醫療共照；若有迫切危險，須立即採取安全保護與緊急醫療處置。
+          </div>
+        `;
+      }
+
+      function renderSelf() {
+        return `
+          <section class="hero-card">
+            <span class="eyebrow">探索自我</span>
+            <h1>接受與希望可以同時存在：一邊期待進步，一邊開始過現在的生活</h1>
+            <p>臨床上常見兩個極端：一直等著完全恢復而拒絕現在能參與的生活，或是認定不可能恢復而停止所有探索。職能治療陪伴個案走出這條中間道路——不必放棄進步的期待，也不用把現在的人生全部暫停。</p>
+          </section>
+
+          <div class="sec-head">
+            <h2>一、職能的四個互相影響面向：Doing・Being・Becoming・Belonging</h2>
+            <span>這不是單向四階段流程，而是彼此交織的職能經驗</span>
+          </div>
+          <div class="card">
+            <p style="margin:0 0 14px;font-size:14px;color:var(--ink-sub);">以一位中風前喜歡種菜的阿伯為例，同一個日常嗜好如何同時撐起四個自我面向：</p>
+            <div class="grid-2">
+              <div class="m-box"><strong>Doing（做事情）</strong>澆水、挑選種子、用單手工具整理盆栽——透過實際行動體會身體仍能與世界互動。</div>
+              <div class="m-box"><strong>Being（我是誰）</strong>「我仍然是一個熱愛照顧植物、懂農事的人」——在行動中重新認出自己，而不只是中風病人。</div>
+              <div class="m-box"><strong>Becoming（我想成為誰）</strong>「我想把家裡陽台改造成適合現在身體的迷你菜園」——長出自己認可、且能期待的未來畫面。</div>
+              <div class="m-box"><strong>Belonging（我屬於哪裡）</strong>把種出的青菜與鄰居分享、教孫子一起澆花——重新在家庭與社區裡擁有溫暖的位置。</div>
+            </div>
+          </div>
+
+          <div class="sec-head">
+            <h2>二、職能認同 × 職能勝任雙軸臨床思考圖</h2>
+            <span>依 MOHO 概念延伸之自訂臨床思考圖（非正式 MOHO 評量或經驗證四象限分類；職能勝任指「能否維持體現個人認同的參與模式」，不等同單純動作能力）</span>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="border-top:4px solid var(--warm);">
+              <div style="font-size:12px;font-weight:700;color:var(--warm);">認同清楚 × 參與模式尚難維持（最易感到強烈失落與挫折）</div>
+              <h3 style="margin:6px 0;font-size:16px;">很清楚自己重視什麼角色，但目前生活還撐不起這份認同</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">常見於剛中風的職場人士、家庭照顧者。介入重點：承接失落、拆解角色核心元素、透過環境適配與共同實驗，讓重視的認同先以不同形式持續參與。</p>
+            </div>
+            <div class="card" style="border-top:4px solid var(--accent);">
+              <div style="font-size:12px;font-weight:700;color:var(--accent);">認同清楚 × 能維持相符參與模式（職能調適較穩定）</div>
+              <h3 style="margin:6px 0;font-size:16px;">即使需要部分協助，日常生活仍持續體現我重視的價值與角色</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">重點在於生活是否穩定呼應個人認同，而非動作是否恢復到 100%。介入重點：支持自我導向與長期面對變化的調適彈性。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #64748B;">
+              <div style="font-size:12px;font-weight:700;color:#475569;">認同模糊 × 仍維持制式生活運作（外表規律但內心空虛）</div>
+              <h3 style="margin:6px 0;font-size:16px;">能配合日常流程與復健作息，卻不確定自己真正想過什麼生活</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">可能每天準時復健與作息，但只是「配合別人安排」而缺乏自我方向感。介入重點：價值羅盤、興趣探索、重新選擇或開發新角色。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #9B2C2C;">
+              <div style="font-size:12px;font-weight:700;color:#9B2C2C;">認同模糊 × 參與模式全面停擺（高度退縮、易固化病人認同）</div>
+              <h3 style="margin:6px 0;font-size:16px;">既不清楚自己現在是誰，也難以展開符合期待的日常參與</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">先排除憂鬱紅旗、淡漠、疲勞與疼痛；介入從歸還日常微小自主選擇權、建立安全治療關係與低負荷滋養體驗開始。</p>
+            </div>
+          </div>
+
+          <div class="sec-head">
+            <h2>三、六大生活角色重建（含「重新選擇或放下角色」）</h2>
+            <span>先用四個共通探索角度，適用任何表格未列出的生活角色</span>
+          </div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="card" style="padding:14px 16px;background:var(--bg-tint);">
+              <strong style="font-size:12.5px;color:var(--accent);display:block;margin-bottom:3px;">1. 過去的我</strong>
+              <span style="font-size:13.5px;color:var(--ink-main);">這個角色曾經帶給我什麼？</span>
+            </div>
+            <div class="card" style="padding:14px 16px;background:var(--bg-tint);">
+              <strong style="font-size:12.5px;color:var(--accent);display:block;margin-bottom:3px;">2. 現在的我</strong>
+              <span style="font-size:13.5px;color:var(--ink-main);">我還保有哪些特質、經驗與能力？</span>
+            </div>
+            <div class="card" style="padding:14px 16px;background:var(--bg-tint);">
+              <strong style="font-size:12.5px;color:var(--accent);display:block;margin-bottom:3px;">3. 我在乎的事</strong>
+              <span style="font-size:13.5px;color:var(--ink-main);">這個角色中，哪些部分對我最重要？</span>
+            </div>
+            <div class="card" style="padding:14px 16px;background:var(--warm-soft);border-color:var(--warm-line);">
+              <strong style="font-size:12.5px;color:var(--warm);display:block;margin-bottom:3px;">4. 未來的我</strong>
+              <span style="font-size:13.5px;color:var(--ink-main);">我想保留、轉化、開發，還是放下？</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:14%;">生活角色</th>
+                    <th style="width:19%;">保留原有角色</th>
+                    <th style="width:21%;">轉化參與形式</th>
+                    <th style="width:19%;">開發新的可能</th>
+                    <th style="width:17%;">重新選擇或放下</th>
+                    <th style="width:10%;">相關方法</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${DATA.roles.map(r => `
+                    <tr>
+                      <td><strong>${esc(r.role)}</strong></td>
+                      <td>${esc(r.keep)}</td>
+                      <td>${esc(r.transform)}</td>
+                      <td>${esc(r.develop)}</td>
+                      <td>${esc(r.release)}</td>
+                      <td>
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                          ${(r.methods || []).map(mid => {
+                            const m = DATA.methods.find(x => x.id === mid);
+                            return m ? `<button type="button" class="pill pill-click" style="font-size:11px;padding:3px 7px;" data-jump-method="${mid}">${esc(m.title.split('（')[0].slice(0,6))} →</button>` : '';
+                          }).join('')}
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec-head">
+            <h2>四、CHIME 個人復元五軸檢核</h2>
+            <span>源自精神健康個人復元研究，此處借用為中風後生活重建之臨床思考角度（非已驗證中風評量）</span>
+          </div>
+          <div class="grid-3">
+            <div class="card" style="padding:16px;"><strong>C｜連結（Connectedness）</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-sub);">他目前有哪些「不把他當病人看」的真實人際連結與同儕支持？</p></div>
+            <div class="card" style="padding:16px;"><strong>H｜希望（Hope）</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-sub);">他對接下來 1–3 個月，有沒有至少一件自己真正期待發生的小事？</p></div>
+            <div class="card" style="padding:16px;"><strong>I｜認同（Identity）</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-sub);">除了中風患者，他還記得並認同自己身上的哪些特質與角色？</p></div>
+            <div class="card" style="padding:16px;"><strong>M｜意義（Meaning）</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-sub);">他現在每天花時間做的事裡，有哪些是他真心覺得有意義、有樂趣的？</p></div>
+            <div class="card" style="padding:16px;"><strong>E｜賦權（Empowerment）</strong><p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-sub);">他在自己的日常生活與復健決定中，握有多少真實的選擇權與掌控感？</p></div>
+          </div>
+        `;
+      }
+
+      function renderInterventions() {
+        const filtered = state.activeMethodGroup === 'ALL'
+          ? DATA.methods
+          : DATA.methods.filter(m => m.group === state.activeMethodGroup);
+
+        return `
+          <section class="hero-card">
+            <span class="eyebrow">學習介入</span>
+            <h1>我還能如何透過職能經驗，陪伴他重新投入生活？</h1>
+            <p>這 20 項做法不是純談話諮商技巧，而是回答「理解個案內在狀態後，職能治療師如何透過真實生活活動、溝通與環境調整來重建自我」。所有項目皆已與第五套生活管理區隔，並融入不同限制條件之專屬調整。</p>
+          </section>
+
+          <details class="panel" data-panel-key="comm" ${state.openPanels.comm ? 'open' : ''}>
+            <summary>
+              <span>共通基礎｜臨床溝通地雷替換 ＋ IRM 六種治療互動模式</span>
+              <span style="font-size:12.5px;color:var(--accent);">展開／收合 ▾</span>
+            </summary>
+            <div class="panel-body">
+              <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-sub);">依 <strong>IRM（意向性關係模式）</strong>，治療師應依當下關係與需求彈性切換六種治療模式，而非固定只用「鼓勵」或「指導」：</p>
+              <div class="grid-3" style="margin-bottom:18px;">
+                ${DATA.irmModes.map(im => `
+                  <div class="m-box"><strong>${esc(im.mode)}</strong>${esc(im.desc)}</div>
+                `).join('')}
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th style="width:28%;">常見治療師地雷回應</th><th style="width:36%;">可以探索的替代說法</th><th style="width:36%;">背後臨床考量</th></tr>
+                  </thead>
+                  <tbody>
+                    ${DATA.commPitfalls.map(c => `
+                      <tr>
+                        <td><strong>${esc(c.pitfall)}</strong></td>
+                        <td style="color:var(--accent-hover);font-weight:600;">${esc(c.better)}</td>
+                        <td>${esc(c.why)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="panel" data-panel-key="adapt" ${state.openPanels.adapt ? 'open' : ''}>
+            <summary>
+              <span>共通調整｜失語症、重度肢體失能、認知障礙與疲勞的區分調整原則</span>
+              <span style="font-size:12.5px;color:var(--accent);">展開／收合 ▾</span>
+            </summary>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th style="width:22%;">個案限制條件</th><th style="width:78%;">調整方向與注意事項</th></tr></thead>
+                  <tbody>
+                    ${DATA.adaptations.map(a => `<tr><td><strong>${esc(a.cond)}</strong></td><td>${esc(a.guide)}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <div class="sec-head">
+            <h2>五大類、20 項職能導向介入工具箱</h2>
+            <span>點選分類篩選，點擊底部理論標籤可直接跳轉至該理論詳解</span>
+          </div>
+
+          <div class="filter-pills">
+            <button type="button" class="filter-pill ${state.activeMethodGroup === 'ALL' ? 'active' : ''}" data-mgroup="ALL">全部 20 項</button>
+            ${DATA.methodGroups.map(g => `
+              <button type="button" class="filter-pill ${state.activeMethodGroup === g.id ? 'active' : ''}" data-mgroup="${g.id}">${esc(g.title)}</button>
+            `).join('')}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            ${filtered.map(m => {
+              const grp = DATA.methodGroups.find(g => g.id === m.group);
+              const isHl = state.highlightMethodId === m.id;
+              return `
+                <article id="card-${m.id}" class="method-card ${isHl ? 'hl' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                    <div>
+                      <span class="pill">${esc(grp ? grp.title : '')}</span>
+                      <h3 style="margin:7px 0 0;font-size:17.5px;">${esc(m.title)}</h3>
+                    </div>
+                    ${noteBtn(m.id, grp ? grp.title : '學習介入', m.title, m.question + '｜' + m.otIdea)}
+                  </div>
+
+                  <div class="m-quote">可以使用的臨床問句：${esc(m.question)}</div>
+
+                  <div class="method-grid">
+                    <div class="m-box"><strong>臨床情境</strong>${esc(m.scenario)}</div>
+                    <div class="m-box"><strong>值得理解的事情</strong>${esc(m.understand)}</div>
+                    <div class="m-box"><strong>職能介入構想</strong>${esc(m.otIdea)}</div>
+                    <div class="m-box warm"><strong>失語、重度失能或認知調整</strong>${esc(m.aphasia)}</div>
+                    <div class="m-box"><strong>具體觀察方向（非評分表）</strong>${esc(m.outcome)}</div>
+                    <div class="m-box"><strong>使用限制與專業界線</strong>${esc(m.limits)}</div>
+                  </div>
+
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:4px;">
+                    <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">專業依據（點擊直達該理論）：</span>
+                    ${m.theories.map(th => {
+                      const tid = th === 'Doing/Being/Becoming/Belonging' ? 'DBBB' : (th === 'OPHI-II' ? 'MOHO' : th);
+                      return `<button type="button" class="pill pill-click" data-jump-theory="${esc(tid)}">${esc(th)} →</button>`;
+                    }).join('')}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderEvidence() {
+        return `
+          <section class="hero-card">
+            <span class="eyebrow" style="background:#F1F5F9;color:#334155;border-color:#CBD5E1;">專業依據</span>
+            <h1>核心理論、評量索引、深度教學案例與可追溯研究文獻</h1>
+            <p>所有理論依功能分為四組，並與「學習介入」20 項方法雙向串聯；文末提供 9 篇可點擊查閱之 PubMed／PMC 核心研究與指引來源，清楚區分「理解患者經驗之研究」與「介入療效證據」。</p>
+          </section>
+
+          <div class="sec-head">
+            <h2>一、四大類核心理論與臨床架構</h2>
+            <span>每個理論均可直接點擊跳轉至對應介入方法</span>
+          </div>
+          ${DATA.theoryGroups.map(tg => `
+            <div style="margin-bottom:20px;">
+              <h3 style="margin:0 0 10px;font-size:15.5px;color:var(--accent);">${esc(tg.cat)}</h3>
+              <div class="grid-2">
+                ${tg.items.map(t => {
+                  const isHl = state.highlightTheoryId === t.id;
+                  return `
+                    <article id="theory-${esc(t.id)}" class="card ${isHl ? 'hl' : ''}" style="padding:18px 20px;scroll-margin-top:88px;">
+                      <h4 style="margin:0 0 8px;font-size:15.5px;">${esc(t.name)}</h4>
+                      <p style="margin:0 0 6px;font-size:13.5px;color:var(--ink-sub);"><strong>幫我理解：</strong>${esc(t.understand)}</p>
+                      <p style="margin:0 0 6px;font-size:13.5px;color:var(--ink-sub);"><strong>影響介入：</strong>${esc(t.impact)}</p>
+                      <p style="margin:0 0 10px;font-size:12.5px;color:var(--warm);"><strong>適用與界線：</strong>${esc(t.limit)}</p>
+                      ${(t.methods && t.methods.length) ? `
+                        <div style="display:flex;flex-wrap:wrap;gap:5px;padding-top:8px;border-top:1px solid var(--line);align-items:center;">
+                          <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">對應方法：</span>
+                          ${t.methods.map(mid => {
+                            const m = DATA.methods.find(x => x.id === mid);
+                            return m ? `<button type="button" class="pill pill-click" style="font-size:11.5px;padding:3px 8px;" data-jump-method="${mid}">${esc(m.title.split('（')[0])} →</button>` : '';
+                          }).join('')}
+                        </div>
+                      ` : ''}
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="sec-head">
+            <h2>二、常用訪談與評量工具索引（僅說明用途，不製作施測表單）</h2>
+            <span>正式施測前須查明授權、語言版本與中風族群適用性</span>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:26%;">工具名稱</th><th style="width:44%;">臨床用途與呼應面向</th><th style="width:30%;">使用提醒</th></tr></thead>
+                <tbody>
+                  ${DATA.tools.map(tl => `<tr><td><strong>${esc(tl.name)}</strong></td><td>${esc(tl.use)}</td><td>${esc(tl.note)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec-head">
+            <h2>三、三個深度代表性教學案例（假想教學範例，非已發表期刊實案）</h2>
+            <span>每篇案例均可點擊跳轉對應核心概念與職能介入方法</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            ${DATA.cases.map((cs, idx) => `
+              <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                  <div>
+                    <span class="pill pill-warm">${esc(cs.tag)}</span>
+                    <h3 style="margin:8px 0 6px;font-size:17px;">${esc(cs.title)}</h3>
+                  </div>
+                  ${noteBtn('case-' + idx, '深度教學案例', cs.title, cs.action)}
+                </div>
+                <div class="method-grid" style="margin-top:10px;">
+                  <div class="m-box"><strong>個案背景與困境</strong>${esc(cs.context)}</div>
+                  <div class="m-box"><strong>第六套臨床思考切角</strong>${esc(cs.thinking)}</div>
+                  <div class="m-box"><strong>職能介入與溝通做法</strong>${esc(cs.action)}</div>
+                  <div class="m-box warm"><strong>後續可觀察之生活變化</strong>${esc(cs.observe)}</div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);align-items:center;">
+                  <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">串聯方法：</span>
+                  ${(cs.methods || []).map(mid => {
+                    const m = DATA.methods.find(x => x.id === mid);
+                    return m ? `<button type="button" class="pill pill-click" data-jump-method="${mid}">${esc(m.title.split('（')[0])} →</button>` : '';
+                  }).join('')}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <div class="sec-head">
+            <h2>四、核心研究文獻與理論原始來源（PubMed／PMC 查證連結）</h2>
+            <span>質性與回顧研究用於支持理解患者經驗，非單一介入療效之直接證明</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            ${DATA.references.map(rg => `
+              <section class="card">
+                <h3 style="margin:0 0 12px;font-size:15px;color:var(--accent);">${esc(rg.cat)}</h3>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  ${rg.items.map(ref => `
+                    <div style="padding-bottom:10px;border-bottom:1px solid var(--line);">
+                      <a class="ref-link" href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.title)} ↗</a>
+                      <div style="font-size:13px;color:var(--ink-sub);margin-top:3px;">${esc(ref.note)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderDrawer() {
+        const list = document.getElementById('savedNotesList');
+        if (!state.notes.length) {
+          list.innerHTML = `<div class="empty-notes">目前還沒有加入任何重點。<br>瀏覽時點擊卡片右上角的「<strong>＋ 加入筆記</strong>」，就會收在這裡方便複習。</div>`;
+        } else {
+          list.innerHTML = state.notes.map(n => `
+            <div class="saved-item">
+              <div class="saved-item-top">
+                <div>
+                  <div class="saved-item-meta">${esc(n.meta)}</div>
+                  <div class="saved-item-title">${esc(n.title)}</div>
+                </div>
+                <button type="button" class="icon-x" data-rm-note="${esc(n.id)}" aria-label="移除">×</button>
+              </div>
+              <div class="saved-item-summary">${esc(n.summary)}</div>
+            </div>
+          `).join('');
+        }
+        const memoEl = document.getElementById('freeMemo');
+        if (memoEl && memoEl.value !== state.memo) memoEl.value = state.memo;
+        document.getElementById('clearNotesBtn').textContent = state.confirmClear ? '再點一次確認清空' : '清空全部';
+        const badge = document.getElementById('notesBadge');
+        badge.textContent = String(state.notes.length);
+        document.getElementById('openNotesBtn').classList.toggle('has-items', state.notes.length > 0);
+      }
+
+      function renderAll(scrollTop = true) {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.nav === state.view));
+        const main = document.getElementById('appMain');
+        let body = '';
+        if (state.view === 'inner') body = renderInner();
+        else if (state.view === 'self') body = renderSelf();
+        else if (state.view === 'interventions') body = renderInterventions();
+        else if (state.view === 'evidence') body = renderEvidence();
+        else body = renderHome();
+        main.innerHTML = renderReturnBar() + body;
+        renderDrawer();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function saveReturnPoint() {
+        state.returnPoint = { view: state.view, scrollY: Math.round(window.scrollY), label: VIEW_LABELS[state.view] || '上一頁' };
+      }
+
+      function openDrawer() {
+        state.confirmClear = false;
+        renderDrawer();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('notesDrawer').classList.add('open');
+      }
+      function closeDrawer() {
+        state.confirmClear = false;
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('notesDrawer').classList.remove('open');
+      }
+
+      // Track <details> toggle state so panels never unexpectedly reset
+      document.addEventListener('toggle', (e) => {
+        const d = e.target;
+        if (d && d.tagName === 'DETAILS' && d.dataset.panelKey) {
+          state.openPanels[d.dataset.panelKey] = d.open;
+        }
+      }, true);
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#returnPrevBtn')) {
+          const rp = state.returnPoint;
+          state.returnPoint = null;
+          state.highlightMethodId = null;
+          state.highlightTheoryId = null;
+          if (rp) {
+            state.view = rp.view;
+            renderAll(false);
+            setTimeout(() => window.scrollTo({ top: rp.scrollY, behavior: 'smooth' }), 30);
+          }
+          return;
+        }
+        const nav = e.target.closest('[data-nav]');
+        if (nav) {
+          state.view = nav.dataset.nav;
+          state.returnPoint = null;
+          state.highlightMethodId = null;
+          state.highlightTheoryId = null;
+          document.getElementById('mobileNavDrawer').classList.remove('open');
+          renderAll(true);
+          return;
+        }
+        const jq = e.target.closest('[data-jump-quote]');
+        if (jq) {
+          saveReturnPoint();
+          state.activeQuoteId = jq.dataset.jumpQuote;
+          state.activeConceptId = null;
+          state.view = 'inner';
+          renderAll(true);
+          return;
+        }
+        const sq = e.target.closest('[data-select-quote]');
+        if (sq) {
+          state.activeQuoteId = sq.dataset.selectQuote;
+          state.activeConceptId = null;
+          renderAll(false);
+          return;
+        }
+        const oc = e.target.closest('[data-open-concept]');
+        if (oc) {
+          const cid = oc.dataset.openConcept;
+          state.activeConceptId = state.activeConceptId === cid ? null : cid;
+          renderAll(false);
+          return;
+        }
+        if (e.target.closest('[data-close-concept]')) {
+          state.activeConceptId = null;
+          renderAll(false);
+          return;
+        }
+        const jm = e.target.closest('[data-jump-method]');
+        if (jm) {
+          saveReturnPoint();
+          const mid = jm.dataset.jumpMethod;
+          const m = DATA.methods.find(x => x.id === mid);
+          state.view = 'interventions';
+          state.activeMethodGroup = m ? m.group : 'ALL';
+          state.highlightMethodId = mid;
+          state.highlightTheoryId = null;
+          renderAll(false);
+          setTimeout(() => {
+            const el = document.getElementById('card-' + mid);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 60);
+          return;
+        }
+        const jt = e.target.closest('[data-jump-theory]');
+        if (jt) {
+          saveReturnPoint();
+          const tid = jt.dataset.jumpTheory;
+          state.view = 'evidence';
+          state.highlightTheoryId = tid;
+          state.highlightMethodId = null;
+          renderAll(false);
+          setTimeout(() => {
+            const el = document.getElementById('theory-' + tid);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 60);
+          return;
+        }
+        const mg = e.target.closest('[data-mgroup]');
+        if (mg) {
+          state.activeMethodGroup = mg.dataset.mgroup;
+          state.highlightMethodId = null;
+          renderAll(false);
+          return;
+        }
+        const nb = e.target.closest('[data-note-id]');
+        if (nb) {
+          toggleNote({
+            id: nb.dataset.noteId,
+            meta: nb.dataset.noteMeta,
+            title: nb.dataset.noteTitle,
+            summary: nb.dataset.noteSummary
+          });
+          return;
+        }
+        const rm = e.target.closest('[data-rm-note]');
+        if (rm) {
+          const rid = rm.dataset.rmNote;
+          state.notes = state.notes.filter(x => x.id !== rid);
+          saveNotes();
+          document.querySelectorAll(`[data-note-id="${CSS.escape(rid)}"]`).forEach(btn => {
+            btn.classList.remove('saved');
+            btn.textContent = '＋ 加入筆記';
+          });
+          renderDrawer();
+          showToast('已移除單筆重點');
+        }
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileNavDrawer').classList.toggle('open');
+      });
+      document.getElementById('openNotesBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeNotesBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+      document.getElementById('freeMemo').addEventListener('input', (e) => {
+        state.memo = e.target.value;
+        saveNotes();
+      });
+
+      document.getElementById('clearNotesBtn').addEventListener('click', () => {
+        if (!state.notes.length && !state.memo.trim()) { showToast('目前筆記區是空的'); return; }
+        if (!state.confirmClear) { state.confirmClear = true; renderDrawer(); return; }
+        state.notes = []; state.memo = ''; state.confirmClear = false;
+        saveNotes();
+        document.querySelectorAll('[data-note-id]').forEach(btn => {
+          btn.classList.remove('saved');
+          btn.textContent = '＋ 加入筆記';
+        });
+        renderDrawer();
+        showToast('已清空重點複習筆記');
+      });
+
+      document.getElementById('copyNotesBtn').addEventListener('click', () => {
+        if (!state.notes.length && !state.memo.trim()) { showToast('請先加入重點或輸入備忘'); return; }
+        const lines = ['【中風心理適應與職能認同重建知識庫｜重點複習筆記】', ''];
+        state.notes.forEach((n, i) => {
+          lines.push(`${i + 1}. [${n.meta}] ${n.title}`);
+          lines.push(`   ${n.summary}`);
+        });
+        if (state.memo.trim()) lines.push('', '【隨手補充】', state.memo.trim());
+        const txt = lines.join('\n');
+        const doFb = () => {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('已複製重點複習文字'); } catch (err) { showToast('複製失敗，請手動選取'); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('已複製重點複習文字')).catch(doFb);
+        else doFb();
+      });
+
+      loadNotes();
+      renderAll(false);
+    })();
+  </script>
+</body>
+</html>
